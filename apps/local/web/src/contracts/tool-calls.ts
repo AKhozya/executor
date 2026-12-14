@@ -20,6 +20,7 @@ const toolCallPages = Atom.family((key: ToolCallPageKey) => {
     member: key.member,
     app: key.app,
     status: key.status,
+    kind: key.kind,
     agent: key.agent,
     connection: key.connection,
     session: key.session,

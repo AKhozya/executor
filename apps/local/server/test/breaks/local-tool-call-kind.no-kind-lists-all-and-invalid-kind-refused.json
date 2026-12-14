@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "The list accepts any kind text, so kind=destructive answers 200 with an empty list instead of being refused as an invalid request."
+}

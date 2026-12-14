@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "A search for an exact call reference still applies the kind filter, so the referenced read call is not listed under kind=mutation."
+}

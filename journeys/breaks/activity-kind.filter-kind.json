@@ -1,0 +1,4 @@
+{
+  "fails": "can-make-changes",
+  "why": "Local's dashboard never sends the chosen kind to the tool-call list, so Can make changes still lists the read calls and counts every call."
+}

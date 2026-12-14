@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "The kind filter also keeps calls of unknown kind, so kind=mutation and kind=query list the call whose tool was not found and their totals count it."
+}

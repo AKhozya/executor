@@ -1,4 +1,4 @@
-import { AppId, type Cursor } from "@executor-js/sdk";
+import { AppId, type Cursor, ToolKind } from "@executor-js/sdk";
 import { ToolCallId, ToolCallRange, ToolCallStatus } from "@executor-js/sdk/tool-call-log";
 import { Option, Schema } from "effect";
 
@@ -10,6 +10,7 @@ export type ToolCallSearch = {
   readonly member?: string | undefined;
   readonly app?: AppId | undefined;
   readonly status?: ToolCallStatus | undefined;
+  readonly kind?: ToolKind | undefined;
   readonly agent?: string | undefined;
   readonly connection?: string | undefined;
   readonly session?: string | undefined;
@@ -33,6 +34,7 @@ export function parseToolCallSearch(search: Record<string, unknown>): ToolCallSe
     member: optional(Text, search.member),
     app: optional(AppId, search.app),
     status: optional(ToolCallStatus, search.status),
+    kind: optional(ToolKind, search.kind),
     agent: optional(Text, search.agent),
     connection: optional(Text, search.connection),
     session: optional(Text, search.session),
@@ -43,12 +45,22 @@ export function parseToolCallSearch(search: Record<string, unknown>): ToolCallSe
 export const searchedReference = (search: ToolCallSearch): ToolCallId | undefined =>
   optional(ToolCallId, search.q?.trim());
 
-const filterNames = ["member", "app", "status", "agent", "connection", "session", "run"] as const;
+const filterNames = [
+  "member",
+  "app",
+  "status",
+  "kind",
+  "agent",
+  "connection",
+  "session",
+  "run",
+] as const;
 export type FilterName = (typeof filterNames)[number];
 export const noFilters: Pick<ToolCallSearch, FilterName> = {
   member: undefined,
   app: undefined,
   status: undefined,
+  kind: undefined,
   agent: undefined,
   connection: undefined,
   session: undefined,
@@ -69,6 +81,7 @@ export interface ToolCallPageQuery {
   readonly member: string | undefined;
   readonly app: AppId | undefined;
   readonly status: ToolCallStatus | undefined;
+  readonly kind: ToolKind | undefined;
   readonly agent: string | undefined;
   readonly connection: string | undefined;
   readonly session: string | undefined;
@@ -91,6 +104,7 @@ export const toolCallPageQuery = (
   member: search.member,
   app: search.app,
   status: search.status,
+  kind: search.kind,
   agent: search.agent,
   connection: search.connection,
   session: search.session,

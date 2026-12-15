@@ -1,5 +1,5 @@
 diff --git a/apps/hosted/web/src/contracts/tool-calls.ts b/apps/hosted/web/src/contracts/tool-calls.ts
-index 5a5867917f..29f173c6b5 100644
+index 117029dd..a166a7d3 100644
 --- a/apps/hosted/web/src/contracts/tool-calls.ts
 +++ b/apps/hosted/web/src/contracts/tool-calls.ts
 @@ -28,7 +28,7 @@ export const toolCallPageAtom = Atom.family((key: ToolCallPageKey) => {
@@ -9,5 +9,5 @@ index 5a5867917f..29f173c6b5 100644
 -    app: key.app,
 +    app: undefined,
      status: key.status,
+     kind: key.kind,
      agent: key.agent,
-     connection: key.connection,

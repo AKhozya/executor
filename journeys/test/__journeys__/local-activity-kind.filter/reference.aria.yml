@@ -1,0 +1,58 @@
+- link "Skip to content":
+  - /url: "#main"
+- complementary:
+  - link "Executor home":
+    - /url: /apps
+    - text: executor
+  - navigation "Main navigation":
+    - link "Apps 2":
+      - /url: /apps
+    - link "Connections":
+      - /url: /connections
+    - link "Accounts 1":
+      - /url: /accounts
+    - link "Approvals":
+      - /url: /approvals
+    - link "Activity":
+      - /url: /activity
+  - link "Docs":
+    - /url: https://executor.sh/docs/
+  - link "Feedback":
+    - /url: https://github.com/UsefulSoftwareCo/executor/issues
+  - link "Star on GitHub":
+    - /url: https://github.com/UsefulSoftwareCo/executor
+  - text: Development
+- main:
+  - heading "Activity" [level=1]
+  - paragraph: Which tools were called, by whom, and how each call ended. Calls are kept for 30 days.
+  - textbox "Search or paste a reference": <id:10>
+  - button "Filter"
+  - status: 1 tool call with this reference
+  - text: Filters do not apply to a reference.
+  - list "Tool calls":
+    - listitem:
+      - button "write write Journal Agent Agent None Succeeded <time> <duration>" [expanded]:
+        - text: write write Journal Agent Agent None Succeeded
+        - time: <time>
+        - text: <duration>
+      - region "Details of <id:10>":
+        - term: Agent
+        - definition:
+          - text: Agent
+          - button "Show this agent's calls"
+        - term: Tool
+        - definition: write Journal · Can make changes
+        - term: Version
+        - definition: <id:3>
+        - term: Account
+        - definition: None
+        - term: Reference
+        - definition:
+          - text: <id:10>
+          - button "Copy reference"
+        - term: Started
+        - definition:
+          - time: <time> UTC
+        - term: Duration
+        - definition: <duration>
+  - status

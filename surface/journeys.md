@@ -4,9 +4,9 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 
 | Surface         | Behaviors | With a journey | Blocked | Without |
 | --------------- | --------- | -------------- | ------- | ------- |
-| `local-web`     | 137       | 107            | 23      | 7       |
-| `cloud-web`     | 224       | 130            | 88      | 6       |
-| `self-host-web` | 196       | 115            | 75      | 6       |
+| `local-web`     | 138       | 108            | 23      | 7       |
+| `cloud-web`     | 225       | 130            | 88      | 7       |
+| `self-host-web` | 197       | 115            | 75      | 7       |
 | `local-api`     | 27        | 19             | 7       | 1       |
 | `cloud-api`     | 40        | 19             | 9       | 12      |
 | `self-host-api` | 25        | 17             | 7       | 1       |
@@ -46,6 +46,7 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.manage-account/disconnect-unused` (works): journey `manage-account.disconnect-unused`
 - `accounts.manage-account/rename` (works): journey `manage-account.rename`
 - `activity.tool-calls/empty` (works): journey `local-activity.empty`
+- `activity.tool-calls/filter-kind` (works): journey `local-activity-kind.filter`
 - `activity.tool-calls/filter-local` (works): journey `local-activity.filter`
 - `activity.tool-calls/list` (works): journey `local-activity.empty`
 - `activity.tool-calls/load-more` (works): journey `local-activity.load-more`
@@ -191,6 +192,7 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.oauth-clients/who-can-use` (works): journey `hosted-oauth-clients.who-can-use-cloud`
 - `activity.tool-calls/empty` (works): journey `hosted-activity.empty-cloud`
 - `activity.tool-calls/filter` (works): journey `hosted-activity.filter-cloud`
+- `activity.tool-calls/filter-kind` (works): none
 - `activity.tool-calls/find-by-reference` (works): blocked: product defect: the server waits only 500 ms for the tool call log write (awaitedWriteTimeout in apps/hosted/server/src/implementation/tool-call-log.ts); if the write takes longer it answers without the call reference, and nothing sends the reference later, so the tool runner shows no Call reference for that call (1 of 10 runs on Cloud, with The tool call log write outlasted its caller's wait in Cloud's log); a reference from the tool runner can only be proven with the reference present
 - `activity.tool-calls/list` (works): journey `hosted-activity.empty-cloud`
 - `activity.tool-calls/load-more` (works): journey `hosted-activity.load-more-cloud`
@@ -418,6 +420,7 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.oauth-clients/who-can-use` (works): journey `hosted-oauth-clients.who-can-use-self-host`
 - `activity.tool-calls/empty` (works): journey `hosted-activity.empty-self-host`
 - `activity.tool-calls/filter` (works): journey `hosted-activity.filter-self-host`
+- `activity.tool-calls/filter-kind` (works): none
 - `activity.tool-calls/find-by-reference` (works): blocked: product defect: the server waits only 500 ms for the tool call log write (awaitedWriteTimeout in apps/hosted/server/src/implementation/tool-call-log.ts); if the write takes longer it answers without the call reference, and nothing sends the reference later, so the tool runner shows no Call reference for that call (1 of 10 runs on Cloud, with The tool call log write outlasted its caller's wait in Cloud's log); a reference from the tool runner can only be proven with the reference present
 - `activity.tool-calls/list` (works): journey `hosted-activity.empty-self-host`
 - `activity.tool-calls/load-more` (works): journey `hosted-activity.load-more-self-host`

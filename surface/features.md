@@ -19,7 +19,7 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 ## Counts
 
 - features: 74
-- behaviors: 385
+- behaviors: 394
 - features on `local-web`: 35
 - features on `cloud-web`: 55
 - features on `self-host-web`: 49
@@ -629,6 +629,24 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 - behavior `invalid-url-refused` proof: The Apps page has no new app.
 - behavior `server-sign-in` works: When the server needs sign-in, the app asks for an account before it lists tools. HighLevel sign-in skips the nine permissions its consent page rejects during automatic scope discovery.
 - behavior `server-sign-in` proof: After connecting the account, the Tools tab lists the server's tools.
+- behavior `server-icon-shown` works: An app added from a server that publishes its own icon shows that icon.
+- behavior `server-icon-shown` proof: The Apps list, the app's page, its delete page, Activity and the connection app picker show the server's icon.
+- behavior `server-icon-theme` works: The app shows the server's light or dark icon to match the device. Without one for that setting, it shows an icon for either setting, then the first usable one.
+- behavior `server-icon-theme` proof: Changing the device between light and dark changes the app's picture.
+- behavior `unusable-server-icon` works: Icons that are malformed, unsafe or too large are skipped without a warning, and the app is still added.
+- behavior `unusable-server-icon` proof: The app shows the server's next usable icon, or the picture it would have without one.
+- behavior `own-icon-first` works: An icon the app's code declares or ships replaces the server's icon.
+- behavior `own-icon-first` proof: After deploying a version with its own icon, the app shows that icon.
+- behavior `server-icon-fails` works: When the server's icon does not load, the app shows its usual picture.
+- behavior `server-icon-fails` proof: The app has the picture it would have without a server icon.
+- behavior `server-icon-after-sign-in` works: When the server hides its icon until sign-in, the app shows it after an account is connected and the tools are read.
+- behavior `server-icon-after-sign-in` proof: The app has its usual picture at first, and the server's icon on the next load.
+- behavior `account-shows-server-icon` works: An account connected for the app shows the server's icon.
+- behavior `account-shows-server-icon` proof: The connection link's page, the app's Accounts tab, the connect and naming dialogs and the Accounts page show the server's icon.
+- behavior `account-icon-first-app` works: An account linked to several apps with different server icons shows the icon of the app created first.
+- behavior `account-icon-first-app` proof: Linking the account to an older app changes its picture on the Accounts page.
+- behavior `server-icon-follows` works: When the app's tools are next read from the server, its picture follows the icon the server publishes then.
+- behavior `server-icon-follows` proof: The app shows the new icon, or its usual picture when the server has none, and keeps the last icon when the read fails.
 
 ## apps.app-access
 

@@ -4,9 +4,9 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 
 | Surface         | Behaviors | With a journey | Blocked | Without |
 | --------------- | --------- | -------------- | ------- | ------- |
-| `local-web`     | 137       | 107            | 23      | 7       |
-| `cloud-web`     | 224       | 130            | 88      | 6       |
-| `self-host-web` | 196       | 115            | 75      | 6       |
+| `local-web`     | 146       | 116            | 23      | 7       |
+| `cloud-web`     | 233       | 130            | 88      | 15      |
+| `self-host-web` | 205       | 115            | 75      | 15      |
 | `local-api`     | 27        | 19             | 7       | 1       |
 | `cloud-api`     | 40        | 19             | 9       | 12      |
 | `self-host-api` | 25        | 17             | 7       | 1       |
@@ -61,9 +61,18 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `apps.add-from-catalog/add-catalog-app` (works): journey `add-from-catalog.add`
 - `apps.add-from-catalog/name-taken` (refuses): journey `add-from-catalog.name-taken`
 - `apps.add-from-catalog/search-catalog` (works): journey `add-from-catalog.search`
+- `apps.add-from-mcp-server/account-icon-first-app` (works): journey `mcp-server-icons.shared-account`
+- `apps.add-from-mcp-server/account-shows-server-icon` (works): journey `mcp-server-icons.account`
 - `apps.add-from-mcp-server/create-from-url` (works): journey `add-from-mcp-server.from-url`
 - `apps.add-from-mcp-server/invalid-url-refused` (refuses): journey `add-from-mcp-server.invalid-url`
+- `apps.add-from-mcp-server/own-icon-first` (works): journey `mcp-server-icons.order`
+- `apps.add-from-mcp-server/server-icon-after-sign-in` (works): journey `mcp-server-icons.sign-in`
+- `apps.add-from-mcp-server/server-icon-fails` (works): journey `mcp-server-icons.order`
+- `apps.add-from-mcp-server/server-icon-follows` (works): journey `mcp-server-icons.changed`
+- `apps.add-from-mcp-server/server-icon-shown` (works): journey `mcp-server-icons.shown`
+- `apps.add-from-mcp-server/server-icon-theme` (works): journey `mcp-server-icons.themes`
 - `apps.add-from-mcp-server/server-sign-in` (works): journey `add-from-mcp-server.sign-in`
+- `apps.add-from-mcp-server/unusable-server-icon` (works): journey `mcp-server-icons.unusable`
 - `apps.app-page/no-version-yet` (works): journey `app-page.no-version`
 - `apps.app-page/overview` (works): journey `app-page.overview`
 - `apps.app-page/unknown-app` (refuses): journey `app-page.unknown`
@@ -206,9 +215,18 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `apps.add-from-catalog/add-catalog-app` (works): blocked: needs hosted support for the catalog stand-in: the lab's catalog feed serves Local's catalog journeys (add-from-catalog.*), but the harness hands its address (EXECUTOR_CATALOG_URL) only to a Local instance and the journeys check accepts a catalog only on Local, so neither Cloud's runtime nor self-host's container is pointed at the feed
 - `apps.add-from-catalog/name-taken` (refuses): blocked: needs hosted support for the catalog stand-in: the lab's catalog feed serves Local's catalog journeys (add-from-catalog.*), but the harness hands its address (EXECUTOR_CATALOG_URL) only to a Local instance and the journeys check accepts a catalog only on Local, so neither Cloud's runtime nor self-host's container is pointed at the feed
 - `apps.add-from-catalog/search-catalog` (works): blocked: needs hosted support for the catalog stand-in: the lab's catalog feed serves Local's catalog journeys (add-from-catalog.*), but the harness hands its address (EXECUTOR_CATALOG_URL) only to a Local instance and the journeys check accepts a catalog only on Local, so neither Cloud's runtime nor self-host's container is pointed at the feed
+- `apps.add-from-mcp-server/account-icon-first-app` (works): none
+- `apps.add-from-mcp-server/account-shows-server-icon` (works): none
 - `apps.add-from-mcp-server/create-from-url` (works): journey `hosted-mcp-app.from-url-cloud`
 - `apps.add-from-mcp-server/invalid-url-refused` (refuses): journey `hosted-mcp-app.bad-url-cloud`
+- `apps.add-from-mcp-server/own-icon-first` (works): none
+- `apps.add-from-mcp-server/server-icon-after-sign-in` (works): none
+- `apps.add-from-mcp-server/server-icon-fails` (works): none
+- `apps.add-from-mcp-server/server-icon-follows` (works): none
+- `apps.add-from-mcp-server/server-icon-shown` (works): none
+- `apps.add-from-mcp-server/server-icon-theme` (works): none
 - `apps.add-from-mcp-server/server-sign-in` (works): journey `hosted-mcp-app.sign-in-cloud`
+- `apps.add-from-mcp-server/unusable-server-icon` (works): none
 - `apps.app-access/groups-required` (refuses): journey `hosted-app-access.no-groups-cloud`
 - `apps.app-access/no-groups-yet` (works): journey `hosted-app-access.no-groups-cloud`
 - `apps.app-access/private` (works): journey `hosted-app-access.everyone-cloud`
@@ -433,9 +451,18 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `apps.add-from-catalog/add-catalog-app` (works): blocked: needs hosted support for the catalog stand-in: the lab's catalog feed serves Local's catalog journeys (add-from-catalog.*), but the harness hands its address (EXECUTOR_CATALOG_URL) only to a Local instance and the journeys check accepts a catalog only on Local, so neither Cloud's runtime nor self-host's container is pointed at the feed
 - `apps.add-from-catalog/name-taken` (refuses): blocked: needs hosted support for the catalog stand-in: the lab's catalog feed serves Local's catalog journeys (add-from-catalog.*), but the harness hands its address (EXECUTOR_CATALOG_URL) only to a Local instance and the journeys check accepts a catalog only on Local, so neither Cloud's runtime nor self-host's container is pointed at the feed
 - `apps.add-from-catalog/search-catalog` (works): blocked: needs hosted support for the catalog stand-in: the lab's catalog feed serves Local's catalog journeys (add-from-catalog.*), but the harness hands its address (EXECUTOR_CATALOG_URL) only to a Local instance and the journeys check accepts a catalog only on Local, so neither Cloud's runtime nor self-host's container is pointed at the feed
+- `apps.add-from-mcp-server/account-icon-first-app` (works): none
+- `apps.add-from-mcp-server/account-shows-server-icon` (works): none
 - `apps.add-from-mcp-server/create-from-url` (works): blocked: product gap: on self-host an MCP server app's tools are listed by the app's own request to the server, and an app on self-host may reach only public addresses: creating an app from the MCP server stand-in's address makes its Tools tab say Tools could not be loaded, with The app threw NetworkRefused (private_address): Executor refused a request to the stand-in: apps on this instance can reach only public addresses, and it is a private, loopback or internal address. The request was not sent. Needs app egress on self-host that honours the same exact allowed origins Executor's own egress does
 - `apps.add-from-mcp-server/invalid-url-refused` (refuses): journey `hosted-mcp-app.bad-url-self-host`
+- `apps.add-from-mcp-server/own-icon-first` (works): none
+- `apps.add-from-mcp-server/server-icon-after-sign-in` (works): none
+- `apps.add-from-mcp-server/server-icon-fails` (works): none
+- `apps.add-from-mcp-server/server-icon-follows` (works): none
+- `apps.add-from-mcp-server/server-icon-shown` (works): none
+- `apps.add-from-mcp-server/server-icon-theme` (works): none
 - `apps.add-from-mcp-server/server-sign-in` (works): blocked: product gap: on self-host an MCP server app's tools are listed by the app's own request to the server, and an app on self-host may reach only public addresses: creating an app from the MCP server stand-in's address makes its Tools tab say Tools could not be loaded, with The app threw NetworkRefused (private_address): Executor refused a request to the stand-in: apps on this instance can reach only public addresses, and it is a private, loopback or internal address. The request was not sent. Needs app egress on self-host that honours the same exact allowed origins Executor's own egress does
+- `apps.add-from-mcp-server/unusable-server-icon` (works): none
 - `apps.app-access/groups-required` (refuses): journey `hosted-app-access.no-groups-self-host`
 - `apps.app-access/no-groups-yet` (works): journey `hosted-app-access.no-groups-self-host`
 - `apps.app-access/private` (works): journey `hosted-app-access.everyone-self-host`

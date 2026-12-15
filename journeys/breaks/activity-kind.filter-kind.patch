@@ -1,0 +1,12 @@
+diff --git a/packages/ui/src/implementation/dashboard/activity.tsx b/packages/ui/src/implementation/dashboard/activity.tsx
+index 6bbbf68..d77c7d3 100644
+--- a/packages/ui/src/implementation/dashboard/activity.tsx
++++ b/packages/ui/src/implementation/dashboard/activity.tsx
+@@ -536,7 +536,6 @@ const facetsFor = (
+     name: "kind",
+     label: "Kind",
+     icon: PencilEdit01Icon,
+-    none: "All kinds",
+     value: search.kind,
+     choices: kindOrder.map((kind) => ({
+       value: kind,

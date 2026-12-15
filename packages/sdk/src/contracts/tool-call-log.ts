@@ -47,6 +47,7 @@ export const ToolCallQuery = Schema.Struct({
   app: Schema.optional(AppId),
   tool: Schema.optional(ToolName),
   status: Schema.optional(ToolCallStatus),
+  kind: Schema.optional(ToolKind),
   source: Schema.optional(ToolCallSource),
   agent: Schema.optional(Text),
   connection: Schema.optional(Text),

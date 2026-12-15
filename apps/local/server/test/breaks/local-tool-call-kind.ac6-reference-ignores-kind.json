@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local applies the kind filter to an exact call reference, so a query call searched with kind=mutation is not found."
+}

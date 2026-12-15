@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "The tool-calls query accepts any kind text, so kind=destructive is answered instead of refused."
+}

@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local applies the kind filter only to the first page, so Load more reaches calls of every kind."
+}

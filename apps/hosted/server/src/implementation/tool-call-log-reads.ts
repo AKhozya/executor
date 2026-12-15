@@ -256,6 +256,7 @@ const listCalls = (query: ToolCallQuery) =>
               app: query.app,
               tool: query.tool,
               status: query.status,
+              kind: query.kind,
               source: query.source,
               agent: query.agent,
               connection: query.connection,

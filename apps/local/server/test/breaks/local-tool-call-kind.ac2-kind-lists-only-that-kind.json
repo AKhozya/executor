@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local ignores the kind parameter, so kind=mutation also lists calls recorded as queries or with no kind."
+}

@@ -24,6 +24,7 @@ Available on **Local**, **Self-host**, and **Cloud**. On Local, Activity lists t
    - **Member** (owners and admins only; default **All members**)
    - **App** (**All apps**)
    - **Status** (**All statuses**: **Succeeded**, **Failed**, **Needs approval**, **Denied**, **Expired**)
+   - **Kind** (**All kinds**: **Reads only**, **Can make changes**) — matches calls of that kind whatever their status; combine **Can make changes** with **Status → Succeeded** to see only writes that ran
    - **Agent** (**All agents and keys** — MCP clients, API keys, and other callers)
    - **Connection** (**All connections** — scoped MCP connections)
    - **Time range** (**Last 24 hours**, **Last 7 days**, or **Last 30 days**)
@@ -67,13 +68,17 @@ You can query the same log through the organization HTTP API using a [personal a
 curl "$EXECUTOR_API_ORIGIN/api/organizations/$ORG_ID/tool-calls?range=24h&status=failed" \
   --header "Authorization: Bearer $EXECUTOR_API_KEY"
 
+# List calls that can make changes (kind=mutation) or only read data (kind=query)
+curl "$EXECUTOR_API_ORIGIN/api/organizations/$ORG_ID/tool-calls?kind=mutation" \
+  --header "Authorization: Bearer $EXECUTOR_API_KEY"
+
 # Look up one exact call reference across the past 30 days
 # Replace CALL_REF with a call_... reference from a failed call or the list above
 curl "$EXECUTOR_API_ORIGIN/api/organizations/$ORG_ID/tool-calls?search=$CALL_REF" \
   --header "Authorization: Bearer $EXECUTOR_API_KEY"
 ```
 
-The endpoint enforces the same role visibility and 30-day window as the dashboard. For the second command, confirm the response returns the matching call entry.
+The `kind` parameter accepts `query` or `mutation`, matching the **Kind** filter; any other value is refused. On Local, `GET /dashboard/api/tool-calls` accepts the same parameter. The endpoint enforces the same role visibility and 30-day window as the dashboard. For the second command, confirm the response returns the matching call entry.
 
 ## Limits
 

@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind is applied only to the first page, the next page adds and counts older calls of the other kind."
+}

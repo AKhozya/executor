@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If a request without a kind leaves out calls with no recorded kind, the unfiltered list and its total miss one call."
+}

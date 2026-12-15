@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If a call with no recorded kind is treated as a write, it is listed and counted under the mutation kind."
+}

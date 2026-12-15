@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind also narrows a reference search, pasting a write's reference with the query kind chosen finds nothing."
+}

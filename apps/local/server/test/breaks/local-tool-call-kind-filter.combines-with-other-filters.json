@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If choosing a status makes the list ignore the kind, a failed read is listed beside the failed write."
+}

@@ -1,0 +1,4 @@
+{
+  "fails": "changes",
+  "why": "If the kind filter leaves out denied calls, Can make changes lists and counts one write too few."
+}

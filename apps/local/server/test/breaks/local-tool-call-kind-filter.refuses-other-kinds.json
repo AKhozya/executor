@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the endpoint accepts any text as a kind, an unknown kind answers 200 instead of 400."
+}

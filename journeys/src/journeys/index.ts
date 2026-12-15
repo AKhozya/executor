@@ -47,6 +47,7 @@ import * as members from "./members.ts";
 import * as organizationSettings from "./organization-settings.ts";
 import * as localActivity from "./local-activity.ts";
 import * as manageConnections from "./manage-connections.ts";
+import * as mcpServerIcons from "./mcp-server-icons.ts";
 import * as openDashboard from "./open-dashboard.ts";
 import * as readSkills from "./read-skills.ts";
 import * as renameApp from "./rename-app.ts";
@@ -236,6 +237,14 @@ export const journeys: ReadonlyArray<Journey> = [
   schedules.runNow,
   workflows.start,
   workflows.terminate,
+  mcpServerIcons.shown,
+  mcpServerIcons.themes,
+  mcpServerIcons.unusable,
+  mcpServerIcons.order,
+  mcpServerIcons.signIn,
+  mcpServerIcons.account,
+  mcpServerIcons.sharedAccount,
+  mcpServerIcons.changed,
   ...seamJourneys,
   ...apiJourneys,
   ...hostedPeopleJourneys,

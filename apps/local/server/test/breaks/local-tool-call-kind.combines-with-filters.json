@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local drops the kind when an app is chosen too, so the app's reads stay listed under kind=mutation."
+}

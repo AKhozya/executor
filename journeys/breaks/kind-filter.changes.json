@@ -1,0 +1,4 @@
+{
+  "fails": "changes",
+  "why": "The applied count leaves the kind out, so with Can make changes chosen the Filter button shows no filter applied."
+}

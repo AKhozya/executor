@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local applies only kind=mutation, so kind=query also lists and counts the write tool's call."
+}

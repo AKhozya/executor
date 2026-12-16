@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local drops the kind after the first page, so following next lists and counts older reads under kind=mutation."
+}

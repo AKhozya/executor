@@ -1,0 +1,12 @@
+diff --git a/packages/sdk/src/contracts/tool-call-log.ts b/packages/sdk/src/contracts/tool-call-log.ts
+index 2cb1891..8ed1ad1 100644
+--- a/packages/sdk/src/contracts/tool-call-log.ts
++++ b/packages/sdk/src/contracts/tool-call-log.ts
+@@ -47,7 +47,6 @@ export const ToolCallQuery = Schema.Struct({
+   app: Schema.optional(AppId),
+   tool: Schema.optional(ToolName),
+   status: Schema.optional(ToolCallStatus),
+-  kind: Schema.optional(ToolKind),
+   source: Schema.optional(ToolCallSource),
+   agent: Schema.optional(Text),
+   connection: Schema.optional(Text),

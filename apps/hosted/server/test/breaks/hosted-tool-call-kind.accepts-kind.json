@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Without kind in the shared tool-call query, the request drops the parameter, so kind=query asks for every kind."
+}

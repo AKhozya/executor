@@ -1,0 +1,4 @@
+{
+  "fails": "unknown-kind",
+  "why": "An unknown kind in the address is kept instead of ignored, so the page names a Kind filter that is not applied to the list."
+}

@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local ignores the kind, so kind=mutation also lists and counts the read."
+}

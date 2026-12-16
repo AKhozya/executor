@@ -95,5 +95,21 @@ export const feature: Feature = {
       proof: "A call made over MCP appears in the list.",
       surfaces: ["cloud-api", "self-host-api"],
     },
+    {
+      id: "filter-kind-local",
+      outcome: "works",
+      observed:
+        "On Local, the Kind filter narrows the list to Reads only or Can make changes and combines with the other filters; Clear filters restores every call.",
+      proof: "With Can make changes chosen, the write tool's call is listed and the read's is not.",
+      surfaces: ["local-web"],
+    },
+    {
+      id: "kind-link-local",
+      outcome: "works",
+      observed:
+        "On Local, the chosen kind is kept in the page address, so a link or a reload shows the same list; an unknown kind in the address is ignored.",
+      proof: "Opening a link to reads only lists the read tool's call and names the filter.",
+      surfaces: ["local-web"],
+    },
   ],
 };

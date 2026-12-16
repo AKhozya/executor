@@ -46,6 +46,7 @@ import * as manageAccount from "./manage-account.ts";
 import * as members from "./members.ts";
 import * as organizationSettings from "./organization-settings.ts";
 import * as localActivity from "./local-activity.ts";
+import * as localActivityKind from "./local-activity-kind.ts";
 import * as manageConnections from "./manage-connections.ts";
 import * as openDashboard from "./open-dashboard.ts";
 import * as readSkills from "./read-skills.ts";
@@ -204,6 +205,7 @@ export const journeys: ReadonlyArray<Journey> = [
   localActivity.statuses,
   localActivity.filter,
   localActivity.loadMore,
+  localActivityKind.review,
   manageConnections.create,
   manageConnections.revoke,
   manageConnections.notDeployed,

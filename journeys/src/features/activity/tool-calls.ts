@@ -95,5 +95,14 @@ export const feature: Feature = {
       proof: "A call made over MCP appears in the list.",
       surfaces: ["cloud-api", "self-host-api"],
     },
+    {
+      id: "filter-kind",
+      outcome: "works",
+      observed:
+        "The Kind filter narrows the list to Reads only or Can make changes, alone or with the other filters, and the page address keeps the choice.",
+      proof:
+        "Under Can make changes only calls marked write are listed; under Reads only none of them is.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
   ],
 };

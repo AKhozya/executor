@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind filter also applies to an exact reference, a write's reference finds nothing under kind=query."
+}

@@ -190,7 +190,8 @@
       ],
       "deleteWhileOff": "the 409 NewFormatAppsOff answer to deleting an app deployed while new-format apps were on: only an installation that had the setting on can reach it, so today's product never sees it; with them off, local and self-host keep such an app (refusingNewFormat's held check, packages/sdk/src/contracts/apps-platform.ts) and refuse its removal until they are on again. Cloud's off executor has no such check, so its document lists no such answer",
       "accountRoutes": "the account routes listed above no longer name NewFormatAppAccounts among their errors: a new-format app is served through the app host instead of refused, which narrows these operations toward the base; the schema stays for the MCP connection refusal",
-      "mcpToolModes": "the MCP connection and connected agent operations name the optional toolMode field on a connection, its input and update, and a connected agent: a connection's agents use it, else optimized. It is unrelated to the new format and present with it on or off"
+      "mcpToolModes": "the MCP connection and connected agent operations name the optional toolMode field on a connection, its input and update, and a connected agent: a connection's agents use it, else optimized. It is unrelated to the new format and present with it on or off",
+      "toolCallKind": "the tool call list names the optional kind query parameter, query or mutation, which filters by the kind already saved with each call. It is unrelated to the new format and present with it on or off"
     },
     "cloud": {
       "schemas": {
@@ -295,7 +296,8 @@
         }
       ],
       "accountRoutes": "the account routes listed above no longer name NewFormatAppAccounts among their errors: a new-format app is served through the app host instead of refused, which narrows these operations toward the base; the schema stays for the MCP connection refusal",
-      "mcpToolModes": "the MCP connection and connected agent operations name the optional toolMode field on a connection, its input and update, and a connected agent: a connection's agents use it, else optimized. It is unrelated to the new format and present with it on or off"
+      "mcpToolModes": "the MCP connection and connected agent operations name the optional toolMode field on a connection, its input and update, and a connected agent: a connection's agents use it, else optimized. It is unrelated to the new format and present with it on or off",
+      "toolCallKind": "the tool call list names the optional kind query parameter, query or mutation, which filters by the kind already saved with each call. It is unrelated to the new format and present with it on or off"
     }
   },
   "base": {
@@ -1269,7 +1271,7 @@
         "get /api/organizations/{organization}/mcp-agents": "b95806c6cd3ca0ed5221a0ce82415342b187ae665fe8722e144634d15b4876bd",
         "post /api/organizations/{organization}/mcp-agents/{agent}/revoke": "0f47ee2fa4686bc60096f0ee578183c1b99a3115b113f648dea8e0955d230a9b",
         "post /api/organizations/{organization}/feedback": "13e57759dddfdc50dde6b16c54a8c104a8d6e75d9fe03f59b7def72e054f53c7",
-        "get /api/organizations/{organization}/tool-calls": "de7d7074f31f90966d8b3a9a0000acfae5e1e70af5af0652ea6cbfa4b7b91e06",
+        "get /api/organizations/{organization}/tool-calls": "c65ca3425dc113a3c733029d4af1ef61459e56d1181db163924605fa1f4cbe5a",
         "get /api/organizations/{organization}/tool-calls/filters": "e889e91d7e2f938f708fac6b3804db7c7470214339d69e1ab4faaa08217a7b9c",
         "get /api/context": "521766f071bff8d0a92e48e49c8d3c007a5553f141fdf6adf549c537032d1688",
         "get /health": "4e6a21db70504ce4da40109f12604732d24ddf028d824138eabaf3e71a407cd6",
@@ -1540,7 +1542,7 @@
         "get /api/organizations/{organization}/mcp-agents": "b95806c6cd3ca0ed5221a0ce82415342b187ae665fe8722e144634d15b4876bd",
         "post /api/organizations/{organization}/mcp-agents/{agent}/revoke": "0f47ee2fa4686bc60096f0ee578183c1b99a3115b113f648dea8e0955d230a9b",
         "post /api/organizations/{organization}/feedback": "13e57759dddfdc50dde6b16c54a8c104a8d6e75d9fe03f59b7def72e054f53c7",
-        "get /api/organizations/{organization}/tool-calls": "de7d7074f31f90966d8b3a9a0000acfae5e1e70af5af0652ea6cbfa4b7b91e06",
+        "get /api/organizations/{organization}/tool-calls": "c65ca3425dc113a3c733029d4af1ef61459e56d1181db163924605fa1f4cbe5a",
         "get /api/organizations/{organization}/tool-calls/filters": "e889e91d7e2f938f708fac6b3804db7c7470214339d69e1ab4faaa08217a7b9c",
         "get /api/context": "521766f071bff8d0a92e48e49c8d3c007a5553f141fdf6adf549c537032d1688",
         "get /health": "4e6a21db70504ce4da40109f12604732d24ddf028d824138eabaf3e71a407cd6",

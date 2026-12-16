@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If a call saved without a kind is taken for a write, it is listed under kind=mutation."
+}

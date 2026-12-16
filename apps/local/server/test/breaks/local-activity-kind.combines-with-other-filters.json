@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If a status filter switches the kind filter off, a succeeded read is listed among the succeeded writes."
+}

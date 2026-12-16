@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the list accepts any text as a kind, kind=other answers 200 instead of 400."
+}

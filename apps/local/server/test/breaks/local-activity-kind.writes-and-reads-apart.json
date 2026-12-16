@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind filter lists only calls that succeeded, the failed, denied, expired and waiting writes are missing under kind=mutation."
+}

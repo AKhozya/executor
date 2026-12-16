@@ -1,0 +1,4 @@
+{
+  "fails": "writes",
+  "why": "The Filter button does not count the Kind filter, so it reads Filter instead of Filter, 1 applied."
+}

@@ -95,5 +95,36 @@ export const feature: Feature = {
       proof: "A call made over MCP appears in the list.",
       surfaces: ["cloud-api", "self-host-api"],
     },
+    {
+      id: "filter-kind",
+      outcome: "works",
+      observed:
+        "The Kind filter, directly after Status, offers All kinds, Read, Write and Destructive; the chosen kind narrows the list together with the other filters.",
+      proof: "With Write chosen, every listed call has the write badge and the reads are gone.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
+    {
+      id: "kind-in-address",
+      outcome: "works",
+      observed:
+        "The chosen kind is kept in the page address, so a reload or a shared link shows the same calls; an unrecognized kind is ignored.",
+      proof: "Opening the address with the destructive kind lists only destructive calls.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
+    {
+      id: "clear-kind",
+      outcome: "works",
+      observed:
+        "When no call is of the chosen kind, the page says No tool calls match; Clear filters, the chip and All kinds each restore the list.",
+      proof: "After Clear filters, every call is listed and the chip is gone.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
+    {
+      id: "load-more-of-kind",
+      outcome: "works",
+      observed: "With a kind chosen, Load more tool calls adds only older calls of that kind.",
+      proof: "After loading more writes, no read is listed.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
   ],
 };

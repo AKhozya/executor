@@ -4,7 +4,7 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 
 | Surface         | Behaviors | With a journey | Blocked | Without |
 | --------------- | --------- | -------------- | ------- | ------- |
-| `local-web`     | 137       | 107            | 23      | 7       |
+| `local-web`     | 139       | 109            | 23      | 7       |
 | `cloud-web`     | 224       | 130            | 88      | 6       |
 | `self-host-web` | 196       | 115            | 75      | 6       |
 | `local-api`     | 27        | 19             | 7       | 1       |
@@ -46,7 +46,9 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.manage-account/disconnect-unused` (works): journey `manage-account.disconnect-unused`
 - `accounts.manage-account/rename` (works): journey `manage-account.rename`
 - `activity.tool-calls/empty` (works): journey `local-activity.empty`
+- `activity.tool-calls/filter-kind-local` (works): journey `kind-filter.changes`
 - `activity.tool-calls/filter-local` (works): journey `local-activity.filter`
+- `activity.tool-calls/kind-link-local` (works): journey `kind-filter.link`
 - `activity.tool-calls/list` (works): journey `local-activity.empty`
 - `activity.tool-calls/load-more` (works): journey `local-activity.load-more`
 - `activity.tool-calls/statuses` (works): journey `local-activity.statuses`

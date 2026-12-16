@@ -1,0 +1,9 @@
+- main:
+  - status
+- menu "Filter":
+  - group "Filters":
+    - menuitem "App All apps"
+    - menuitem "Status All statuses"
+    - menuitem "Kind All kinds"
+    - menuitem "Agent All agents and keys"
+    - menuitem "Time range Last 7 days"

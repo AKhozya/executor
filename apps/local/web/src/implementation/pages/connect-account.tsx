@@ -10,6 +10,7 @@ import { LockKeyholeIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import type { AccountConnection } from "@executor-js/sdk";
 import type { ConnectionGrant } from "@executor-js/local-server/account-connections";
 import { providerDisplayUrl } from "@executor-js/ui/contracts/dashboard";
+import { serverIconSources } from "@executor-js/ui/contracts/icons";
 import {
   connectionDetailsAtom,
   connectionEntryAtom,
@@ -121,6 +122,7 @@ function ConnectionForm({
         <ProviderIcon
           name={connection.provider.definition.name}
           url={providerDisplayUrl(connection.provider.definition)}
+          preferred={[serverIconSources(connection.target)]}
           large
         />
         <h1 className="text-[22px] font-semibold tracking-[-0.035em] leading-[1.35] [&>span]:text-muted-foreground [&>span]:text-[13px] [&>span]:font-mono [&>span]:font-normal [&>span]:ml-[8px] [&>span]:align-middle">

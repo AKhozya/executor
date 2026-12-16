@@ -711,5 +711,14 @@ export const version4019Tables = {
   ),
 };
 
+const serverIconApps = table("executor_apps", {
+  ...version4Tables.apps.columns,
+  serverIcons: column("server_icons", Schema.NullOr(Schema.Json)).default(null),
+})
+  .unique("executor_apps_owner_name", ["owner", "name"])
+  .unique("executor_apps_owner_slug", ["owner", "slug"]);
+
+export const version4021Tables = { ...version4019Tables, apps: serverIconApps };
+
 export const version4019ScopedRunKeyIndex =
   "CREATE UNIQUE INDEX IF NOT EXISTS executor_workflow_runs_scope_key ON executor_workflow_runs (app, COALESCE(actor, ''), scope, start_key)";

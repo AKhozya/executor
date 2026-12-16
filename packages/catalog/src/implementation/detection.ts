@@ -16,6 +16,8 @@
  * means an API key or other credentials. A 403 web page with no challenge and no OAuth is a
  * refusal, such as a firewall, not a statement about sign-in. Requests never follow redirects,
  * carry credentials, or call tools, and any session opened for the check is released.
+ *
+ * The usable icons of an initialize result come back beside the decision, whatever it is.
  */
 import { Effect, Option, Schema, Stream } from "effect";
 import * as Sse from "effect/encoding/Sse";
@@ -25,7 +27,7 @@ import {
   discoverResourceOAuth,
   withExecutorUserAgent,
 } from "@executor-js/sdk/core";
-import { ResourceOAuth } from "@executor-js/sdk";
+import { ResourceOAuth, usableServerIcons } from "@executor-js/sdk";
 import type { HostEgress } from "@executor-js/utils/url-policy";
 import type { CatalogHost } from "../contracts/catalog.ts";
 import {
@@ -52,6 +54,14 @@ const JsonRpcResponse = Schema.Struct({
 });
 const decodeResponse = Schema.decodeUnknownOption(Schema.fromJsonString(JsonRpcResponse));
 const InitializeResult = Schema.Struct({ protocolVersion: Schema.NonEmptyString });
+const PublishedIcons = Schema.Struct({ serverInfo: Schema.Struct({ icons: Schema.Unknown }) });
+const publishedIcons = (initialized: unknown) =>
+  Schema.decodeUnknownOption(PublishedIcons)(initialized).pipe(
+    Option.match({
+      onNone: () => [],
+      onSome: ({ serverInfo }) => usableServerIcons(serverInfo.icons),
+    }),
+  );
 
 const mediaOf = (contentType: string | undefined): McpMedia => {
   const type = contentType?.split(";")[0]?.trim().toLowerCase();
@@ -181,6 +191,7 @@ export const detectMcpAccess = (
       client: withExecutorUserAgent(host.egress.client),
     };
     const signals: Array<McpSignal> = [];
+    let serverIcons = publishedIcons(undefined);
     const undetermined = (reason: McpUndeterminedReason) =>
       McpDetection.cases.Undetermined.make({ reason, signals });
     const inspectOAuth = (authenticate: string | undefined, originFallback: boolean) =>
@@ -260,6 +271,7 @@ export const detectMcpAccess = (
       const negotiated = Schema.decodeUnknownOption(InitializeResult)(initialized.result);
       if (Option.isNone(negotiated)) return undetermined("not_mcp");
       negotiatedVersion = negotiated.value.protocolVersion;
+      serverIcons = publishedIcons(initialized.result);
       const headers = {
         "mcp-protocol-version": negotiated.value.protocolVersion,
         ...(session === undefined ? {} : { "mcp-session-id": session }),
@@ -283,9 +295,10 @@ export const detectMcpAccess = (
       Effect.timeout("30 seconds"),
       Effect.catchTag("TimeoutError", () => Effect.succeed(undetermined("timeout"))),
       Effect.catchTag("McpRequestFailed", ({ reason }) => Effect.succeed(undetermined(reason))),
+      Effect.map((detection) => ({ detection, serverIcons })),
     );
   }).pipe(
-    Effect.tap((detection) =>
+    Effect.tap(({ detection }) =>
       Effect.annotateCurrentSpan(
         McpDetection.match(detection, {
           Anonymous: ({ oauth }) => ({

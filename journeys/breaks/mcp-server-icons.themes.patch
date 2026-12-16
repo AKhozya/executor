@@ -1,0 +1,13 @@
+diff --git a/packages/ui/src/contracts/icons.ts b/packages/ui/src/contracts/icons.ts
+index 9913738..cccfdf9 100644
+--- a/packages/ui/src/contracts/icons.ts
++++ b/packages/ui/src/contracts/icons.ts
+@@ -66,7 +66,7 @@ const themedSources = (
+       icons[0]
+     )?.src;
+   const light = pick("light");
+-  const dark = pick("dark");
++  const dark = pick("light");
+   return light === undefined || dark === undefined ? null : { light, dark };
+ };
+ 

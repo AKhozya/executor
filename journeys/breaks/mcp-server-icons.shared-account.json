@@ -1,0 +1,4 @@
+{
+  "fails": "both",
+  "why": "The account takes the icon of its newest app, so linking it to the app created first does not change its picture."
+}

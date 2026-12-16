@@ -274,6 +274,12 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.icons?[]: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.sql?: true
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].serverIcons?: Array<closed object> (maxItems 8)
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].serverIcons?[].mimeType?: string
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].serverIcons?[].sizes?: Array<string>
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].serverIcons?[].theme?: "light" | "dark"
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].serverIcons?[]: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[]: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.items: Array<closed object>
@@ -635,6 +641,12 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.icons?[]: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.sql?: true
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].serverIcons?: Array<closed object> (maxItems 8)
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].serverIcons?[].mimeType?: string
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].serverIcons?[].sizes?: Array<string>
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].serverIcons?[].theme?: "light" | "dark"
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].serverIcons?[]: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[]: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.apps: Array<closed object>

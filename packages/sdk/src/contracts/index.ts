@@ -9,6 +9,7 @@ export * from "./new-format-accounts.ts";
 export * from "./version.ts";
 export * from "./skill-source.ts";
 export * from "./skills.ts";
+export * from "./server-icons.ts";
 export * from "./apps.ts";
 export * from "./owner.ts";
 export * from "./tools.ts";

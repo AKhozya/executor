@@ -18,6 +18,7 @@ import {
   version4018Tables,
   version4019Tables,
   version4019ScopedRunKeyIndex,
+  version4021Tables,
   eventSelectionIndexes,
   appScheduleIndex,
   scopedRunKeyIndex,
@@ -641,6 +642,18 @@ export const storageSchemas = [
           ...version4020Conversion.map((sql) => ({ type: "custom" as const, sql })),
         ]),
       ),
+  }),
+  schema({
+    version: "4.0.21",
+    tables: version4021Tables,
+    relations: {
+      accounts: ({ one }) => ({
+        providerDefinition: one("providers", ["provider", "id"]).foreignKey(),
+      }),
+      apps: ({ one }) => ({
+        deployment: one("deployments", ["activeDeployment", "id"], ["code", "code"]).foreignKey(),
+      }),
+    },
   }),
 ] as const;
 

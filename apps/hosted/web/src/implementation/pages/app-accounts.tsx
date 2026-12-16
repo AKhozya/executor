@@ -16,6 +16,7 @@ import {
 import type { RequirementLink } from "@executor-js/ui/contracts/app-accounts";
 import { DropdownMenuItem } from "@executor-js/ui/components/dropdown-menu";
 import type { AccountSummary } from "@executor-js/ui/contracts/dashboard";
+import { serverIconSources } from "@executor-js/ui/contracts/icons";
 import { Button } from "@executor-js/ui/components/button";
 import { ConnectionDialogHeader, ConnectionModal } from "./connection-dialog.tsx";
 import { useOrganizationRoute } from "../components/organization.tsx";
@@ -264,6 +265,7 @@ export function AppConnectionDialogContent({
     <>
       <ConnectionDialogHeader
         provider={form.provider}
+        app={app}
         action={account ? "Reconnect" : "Connect"}
         notice={account ? `Apps using ${account.label} will use the new credentials.` : undefined}
       />
@@ -321,6 +323,7 @@ function AppConnectionFields({
     <HostedAccountForm<HostedOAuthSignIn & { readonly connection: AccountConnectionId }>
       provider={form.provider}
       app={checks ? app : undefined}
+      icon={serverIconSources(current)}
       {...(account ? { account } : {})}
       redirectUri={form.redirectUri}
       initialMethod={form.method}

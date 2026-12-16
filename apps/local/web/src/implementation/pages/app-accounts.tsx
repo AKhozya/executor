@@ -37,6 +37,7 @@ import {
 } from "@executor-js/ui/dashboard/app-accounts";
 import type { RequirementLink } from "@executor-js/ui/contracts/app-accounts";
 import type { AccountSummary } from "@executor-js/ui/contracts/dashboard";
+import { serverIconSources } from "@executor-js/ui/contracts/icons";
 import type { AccountId, AccountScope, App, AccountRequirement } from "@executor-js/sdk";
 import type { DashboardError } from "../../contracts/errors.ts";
 
@@ -164,6 +165,7 @@ export function AppAccounts({
                 id: connection.requirement.provider,
                 definition: connection.requirement.definition,
               }}
+              icon={serverIconSources(app)}
               checkWith={connection.requirement.health === true}
               onPendingChange={setConnecting}
               onSaved={() => setConnection(undefined)}

@@ -1,0 +1,13 @@
+diff --git a/apps/local/server/src/implementation/dashboard.ts b/apps/local/server/src/implementation/dashboard.ts
+index 15981c1..221e1c5 100644
+--- a/apps/local/server/src/implementation/dashboard.ts
++++ b/apps/local/server/src/implementation/dashboard.ts
+@@ -721,7 +721,7 @@ export const dashboard = (
+           const generated = yield* appCatalog.custom(input);
+           const { app } = yield* executor.apps
+             .deploy({ owner, name: input.name, files: generated.files })
+-            .pipe(Effect.provideService(ImportedServerIcons, generated.serverIcons));
++            .pipe(Effect.provideService(ImportedServerIcons, generated.serverIcons.length === 0 ? undefined : generated.serverIcons));
+           return app;
+         }),
+       )

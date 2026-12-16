@@ -143,6 +143,7 @@ hosted public.executor_apps  column id: character varying(255) not null
 hosted public.executor_apps  column name: character varying(255) not null
 hosted public.executor_apps  column owner: character varying(255) not null
 hosted public.executor_apps  column repository: character varying(255)
+hosted public.executor_apps  column server_icons: json default 'null'::json
 hosted public.executor_apps  column slug: character varying(63) not null
 hosted public.executor_apps  constraint apps_deployments_deployment_fk: FOREIGN KEY (active_deployment, code) REFERENCES executor_deployments(id, code) ON UPDATE RESTRICT ON DELETE RESTRICT
 hosted public.executor_apps  constraint executor_apps_activated_sequence_not_null: NOT NULL activated_sequence

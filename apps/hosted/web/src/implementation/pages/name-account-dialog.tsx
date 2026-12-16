@@ -2,6 +2,7 @@ import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import { useEffect, useState } from "react";
 import { Exit } from "effect";
 import type { Account, AccountId } from "@executor-js/sdk";
+import { accountIconSources } from "@executor-js/ui/contracts/icons";
 import { DetailSkeleton } from "@executor-js/ui/dashboard/loading";
 import { QueryResult, useQuery } from "@executor-js/ui/dashboard/context";
 import {
@@ -36,7 +37,7 @@ export function NameAccountDialog() {
     >
       {pending.saved ? (
         <>
-          <NameAccountHeader provider={pending.saved.provider} />
+          <NameAccountHeader provider={pending.saved.provider} icon={pending.saved.icon} />
           <HostedNameAccount
             account={{ id: pending.account, label: pending.saved.account.label }}
             providerName={pending.saved.provider.definition.name}
@@ -74,9 +75,9 @@ function LoadedNameAccount({
         </>
       }
     >
-      {({ account, provider }) => (
+      {({ account, provider, apps }) => (
         <>
-          <NameAccountHeader provider={provider} />
+          <NameAccountHeader provider={provider} icon={accountIconSources(apps)} />
           <HostedNameAccount
             account={account}
             providerName={provider.definition.name}

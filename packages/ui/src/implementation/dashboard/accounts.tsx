@@ -10,6 +10,7 @@ import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import type { AccountId } from "@executor-js/sdk";
 import type { Inventory, AccountSummary, QueryProps } from "../../contracts/dashboard.ts";
 import { accountNeedsSignIn } from "../../contracts/dashboard.ts";
+import { accountIconSources } from "../../contracts/icons.ts";
 
 import { Empty, ProviderIcon, SearchInput } from "./common.tsx";
 import { Button } from "../components/button.tsx";
@@ -131,6 +132,7 @@ function AccountsList({
                   <ProviderIcon
                     name={account.providerName ?? "Account"}
                     url={account.providerUrl}
+                    preferred={[accountIconSources(apps)]}
                   />
                   <div>
                     <strong>{account.label || "Unnamed account"}</strong>

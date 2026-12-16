@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Exit, Option } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import type { Account, AppId } from "@executor-js/sdk";
+import { accountIconSources } from "@executor-js/ui/contracts/icons";
 import { QueryView } from "@executor-js/ui/dashboard/context";
 import {
   NameAccountForm,
@@ -34,7 +35,7 @@ export function NameAccountDialog() {
     >
       {pending.saved ? (
         <>
-          <NameAccountHeader provider={pending.saved.provider} />
+          <NameAccountHeader provider={pending.saved.provider} icon={pending.saved.icon} />
           <LocalNameAccount
             account={{ id: pending.account, label: pending.saved.account.label }}
             providerName={pending.saved.provider.definition.name}
@@ -56,7 +57,7 @@ export function NameAccountDialog() {
         >
           {(data) => (
             <>
-              <NameAccountHeader provider={data.provider} />
+              <NameAccountHeader provider={data.provider} icon={accountIconSources(data.apps)} />
               <LocalNameAccount
                 account={data.account}
                 providerName={data.provider.definition.name}

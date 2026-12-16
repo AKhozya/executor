@@ -302,6 +302,12 @@ POST /account-connect/api/cancel  200 application/json.target.app: string (patte
 POST /account-connect/api/cancel  200 application/json.target.format?: "new"
 POST /account-connect/api/cancel  200 application/json.target.name: string (minLength 1)
 POST /account-connect/api/cancel  200 application/json.target.requirement: string (minLength 1)
+POST /account-connect/api/cancel  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+POST /account-connect/api/cancel  200 application/json.target.serverIcons?[].mimeType?: string
+POST /account-connect/api/cancel  200 application/json.target.serverIcons?[].sizes?: Array<string>
+POST /account-connect/api/cancel  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /account-connect/api/cancel  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+POST /account-connect/api/cancel  200 application/json.target.serverIcons?[]: closed object
 POST /account-connect/api/cancel  200 application/json.target: closed object
 POST /account-connect/api/cancel  200 application/json: closed object
 POST /account-connect/api/cancel  api middleware executor/RequestRejection
@@ -718,6 +724,12 @@ POST /account-connect/api/read  200 application/json.target.app: string (pattern
 POST /account-connect/api/read  200 application/json.target.format?: "new"
 POST /account-connect/api/read  200 application/json.target.name: string (minLength 1)
 POST /account-connect/api/read  200 application/json.target.requirement: string (minLength 1)
+POST /account-connect/api/read  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+POST /account-connect/api/read  200 application/json.target.serverIcons?[].mimeType?: string
+POST /account-connect/api/read  200 application/json.target.serverIcons?[].sizes?: Array<string>
+POST /account-connect/api/read  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /account-connect/api/read  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+POST /account-connect/api/read  200 application/json.target.serverIcons?[]: closed object
 POST /account-connect/api/read  200 application/json.target: closed object
 POST /account-connect/api/read  200 application/json: closed object
 POST /account-connect/api/read  api middleware executor/RequestRejection

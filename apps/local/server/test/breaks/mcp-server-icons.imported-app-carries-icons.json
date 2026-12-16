@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the import deploys the app without the icons the server published, the app's record has no serverIcons to compare."
+}

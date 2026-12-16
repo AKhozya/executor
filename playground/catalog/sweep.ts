@@ -75,7 +75,7 @@ await Effect.runPromise(
       ([name, url]) =>
         detectMcpAccess({ url, discovery: url }, host).pipe(
           Effect.map(
-            (detection) =>
+            ({ detection }) =>
               `| ${name} | ${outcome(detection)} | ${detection.signals.map(signal).join("; ")} |`,
           ),
         ),

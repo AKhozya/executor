@@ -1,0 +1,13 @@
+diff --git a/packages/ui/src/contracts/icons.ts b/packages/ui/src/contracts/icons.ts
+index 9913738..55817f8 100644
+--- a/packages/ui/src/contracts/icons.ts
++++ b/packages/ui/src/contracts/icons.ts
+@@ -82,7 +82,7 @@ export const accountIconSources = (
+ ): AppIconSources | null => {
+   const [firstCreated] = linkedApps
+     .filter((app) => serverIconSources(app) !== null)
+-    .toSorted((left, right) => left.createdAt.getTime() - right.createdAt.getTime());
++    .toSorted((left, right) => right.createdAt.getTime() - left.createdAt.getTime());
+   return serverIconSources(firstCreated);
+ };
+ 

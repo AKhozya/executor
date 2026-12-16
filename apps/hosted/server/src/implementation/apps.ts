@@ -3,6 +3,7 @@ import { newFormatDeployFacts, shownApp } from "@executor-js/sdk/core";
 import { requireAppAccess } from "./resource-policy.ts";
 import { CatalogImportFailed, deployedCopy, type CustomAppInput } from "@executor-js/catalog";
 import {
+  ImportedServerIcons,
   scopeGeneratedPackage,
   type AppId,
   type VersionId,
@@ -70,7 +71,9 @@ export const importCustomApp = (owner: OwnerId, input: CustomAppInput) =>
       Effect.tapError((error) => Effect.annotateCurrentSpan("catalog.error.reason", error.code)),
       Effect.withSpan("catalog.package", { attributes: { "catalog.stage": "package" } }),
     );
-    const { app } = yield* executor.apps.deploy({ owner, name: input.name, files });
+    const { app } = yield* executor.apps
+      .deploy({ owner, name: input.name, files })
+      .pipe(Effect.provideService(ImportedServerIcons, generated.serverIcons));
     return app;
   });
 export const deployApp = (owner: OwnerId, input: typeof DeployApp.Type) =>

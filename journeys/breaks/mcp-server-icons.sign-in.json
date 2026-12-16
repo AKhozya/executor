@@ -1,0 +1,4 @@
+{
+  "fails": "after",
+  "why": "An app imported without a server icon is not marked as following its server, so reading its tools after sign-in brings no icon."
+}

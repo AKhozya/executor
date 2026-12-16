@@ -525,6 +525,12 @@ GET /api/organizations/:organization/apps  200 application/json[].requirements.i
 GET /api/organizations/:organization/apps  200 application/json[].requirements.icons?[]: closed object
 GET /api/organizations/:organization/apps  200 application/json[].requirements.sql?: true
 GET /api/organizations/:organization/apps  200 application/json[].requirements: closed object
+GET /api/organizations/:organization/apps  200 application/json[].serverIcons?: Array<closed object> (maxItems 8)
+GET /api/organizations/:organization/apps  200 application/json[].serverIcons?[].mimeType?: string
+GET /api/organizations/:organization/apps  200 application/json[].serverIcons?[].sizes?: Array<string>
+GET /api/organizations/:organization/apps  200 application/json[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /api/organizations/:organization/apps  200 application/json[].serverIcons?[].theme?: "light" | "dark"
+GET /api/organizations/:organization/apps  200 application/json[].serverIcons?[]: closed object
 GET /api/organizations/:organization/apps  200 application/json[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /api/organizations/:organization/apps  200 application/json[]: closed object
 GET /api/organizations/:organization/apps  api middleware executor/RequestRejection
@@ -1203,6 +1209,12 @@ POST /api/organizations/:organization/apps  200 application/json.requirements.ic
 POST /api/organizations/:organization/apps  200 application/json.requirements.icons?[]: closed object
 POST /api/organizations/:organization/apps  200 application/json.requirements.sql?: true
 POST /api/organizations/:organization/apps  200 application/json.requirements: closed object
+POST /api/organizations/:organization/apps  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+POST /api/organizations/:organization/apps  200 application/json.serverIcons?[].mimeType?: string
+POST /api/organizations/:organization/apps  200 application/json.serverIcons?[].sizes?: Array<string>
+POST /api/organizations/:organization/apps  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /api/organizations/:organization/apps  200 application/json.serverIcons?[].theme?: "light" | "dark"
+POST /api/organizations/:organization/apps  200 application/json.serverIcons?[]: closed object
 POST /api/organizations/:organization/apps  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /api/organizations/:organization/apps  200 application/json: closed object
 POST /api/organizations/:organization/apps  api middleware executor/RequestRejection
@@ -1600,6 +1612,12 @@ POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app
 POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.requirements.icons?[]: closed object
 POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.requirements.sql?: true
 POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.requirements: closed object
+POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.serverIcons?: Array<closed object> (maxItems 8)
+POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.serverIcons?[].mimeType?: string
+POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.serverIcons?[].sizes?: Array<string>
+POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.serverIcons?[].theme?: "light" | "dark"
+POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.serverIcons?[]: closed object
 POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /api/organizations/:organization/apps/:app/deploy  200 application/json.app: closed object
 POST /api/organizations/:organization/apps/:app/deploy  200 application/json.deployment?.build: string (pattern "^bld_[\\s\\S]+$")
@@ -2089,6 +2107,12 @@ POST /api/organizations/:organization/apps/copies  200 application/json.requirem
 POST /api/organizations/:organization/apps/copies  200 application/json.requirements.icons?[]: closed object
 POST /api/organizations/:organization/apps/copies  200 application/json.requirements.sql?: true
 POST /api/organizations/:organization/apps/copies  200 application/json.requirements: closed object
+POST /api/organizations/:organization/apps/copies  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+POST /api/organizations/:organization/apps/copies  200 application/json.serverIcons?[].mimeType?: string
+POST /api/organizations/:organization/apps/copies  200 application/json.serverIcons?[].sizes?: Array<string>
+POST /api/organizations/:organization/apps/copies  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /api/organizations/:organization/apps/copies  200 application/json.serverIcons?[].theme?: "light" | "dark"
+POST /api/organizations/:organization/apps/copies  200 application/json.serverIcons?[]: closed object
 POST /api/organizations/:organization/apps/copies  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /api/organizations/:organization/apps/copies  200 application/json: closed object
 POST /api/organizations/:organization/apps/copies  api middleware executor/RequestRejection

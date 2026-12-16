@@ -298,6 +298,12 @@ GET /api/organizations/:organization/accounts/:account  200 application/json.app
 GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].requirements.icons?[]: closed object
 GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].requirements.sql?: true
 GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].requirements: closed object
+GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].serverIcons?: Array<closed object> (maxItems 8)
+GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].serverIcons?[].mimeType?: string
+GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].serverIcons?[].sizes?: Array<string>
+GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].serverIcons?[].theme?: "light" | "dark"
+GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].serverIcons?[]: closed object
 GET /api/organizations/:organization/accounts/:account  200 application/json.apps[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /api/organizations/:organization/accounts/:account  200 application/json.apps[]: closed object
 GET /api/organizations/:organization/accounts/:account  200 application/json.canManage: boolean
@@ -820,6 +826,12 @@ GET /api/organizations/:organization/connections/:connection  200 application/js
 GET /api/organizations/:organization/connections/:connection  200 application/json.target.format?: "new"
 GET /api/organizations/:organization/connections/:connection  200 application/json.target.name: string (minLength 1)
 GET /api/organizations/:organization/connections/:connection  200 application/json.target.requirement: string (minLength 1)
+GET /api/organizations/:organization/connections/:connection  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+GET /api/organizations/:organization/connections/:connection  200 application/json.target.serverIcons?[].mimeType?: string
+GET /api/organizations/:organization/connections/:connection  200 application/json.target.serverIcons?[].sizes?: Array<string>
+GET /api/organizations/:organization/connections/:connection  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /api/organizations/:organization/connections/:connection  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+GET /api/organizations/:organization/connections/:connection  200 application/json.target.serverIcons?[]: closed object
 GET /api/organizations/:organization/connections/:connection  200 application/json.target: closed object
 GET /api/organizations/:organization/connections/:connection  200 application/json.url: string
 GET /api/organizations/:organization/connections/:connection  200 application/json: closed object

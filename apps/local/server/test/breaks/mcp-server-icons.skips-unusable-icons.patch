@@ -1,0 +1,13 @@
+diff --git a/packages/sdk/src/contracts/server-icons.ts b/packages/sdk/src/contracts/server-icons.ts
+index 68921ba..a4792c7 100644
+--- a/packages/sdk/src/contracts/server-icons.ts
++++ b/packages/sdk/src/contracts/server-icons.ts
+@@ -16,7 +16,7 @@ export const usableServerIcons = (icons: unknown): AppIcons => {
+   for (const entry of icons) {
+     if (kept.length >= appIconLimits.icons) break;
+     const icon = decodeIcon(entry);
+-    if (Option.isNone(icon) || !URL.canParse(icon.value.src)) continue;
++    if (Option.isNone(icon) || !URL.canParse(icon.value.src)) break;
+     const size = JSON.stringify(icon.value).length + (kept.length === 0 ? 0 : ",".length);
+     if (characters + size > appIconLimits.characters) continue;
+     characters += size;

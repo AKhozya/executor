@@ -29,6 +29,7 @@ import {
   SourceFiles,
 } from "../contracts/version.ts";
 import type { Executor } from "../contracts/executor.ts";
+import { ImportedServerIcons } from "../contracts/server-icons.ts";
 import {
   RuntimeBuildFailed,
   RuntimeAppsDependencyMissing,
@@ -165,6 +166,18 @@ const hadMigrations = (db: Query, code: AppCodeId) =>
     ),
     Effect.map((deployed) => deployed.some((version) => version.requirements.sql === true)),
   );
+export const shownServerIcons = ({
+  serverIcons,
+}: Pick<StoredApp, "serverIcons">): Pick<App, "serverIcons"> =>
+  serverIcons === undefined || serverIcons === null || serverIcons.length === 0
+    ? {}
+    : { serverIcons };
+
+const shownFields = (app: StoredApp) => ({
+  ...Struct.omit(app, ["deploySequence", "activatedSequence", "serverIcons"]),
+  ...shownServerIcons(app),
+});
+
 const AppProjection = Schema.Struct({
   app: StoredApp,
   version: Schema.NullOr(StoredVersionRequirements),
@@ -175,7 +188,7 @@ const projectedApp = (row: { readonly app: unknown; readonly version: unknown })
     Effect.flatMap(({ app, version }) => {
       if (app.activeVersion !== null && version === null) return Effect.fail(new StorageError());
       return Effect.succeed({
-        ...Struct.omit(app, ["deploySequence", "activatedSequence"]),
+        ...shownFields(app),
         requirements: version === null ? { accounts: {} } : version.requirements,
       } as PlainApp);
     }),
@@ -189,7 +202,7 @@ export const gotApp = (row: { readonly deployment: unknown }) => {
 function project(db: Query, app: StoredApp) {
   if (app.activeVersion === null)
     return Effect.succeed({
-      ...Struct.omit(app, ["deploySequence", "activatedSequence"]),
+      ...shownFields(app),
       requirements: { accounts: {} },
     });
   return query(() =>
@@ -207,7 +220,7 @@ function project(db: Query, app: StoredApp) {
     ),
 
     Effect.map((version): App => ({
-      ...Struct.omit(app, ["deploySequence", "activatedSequence"]),
+      ...shownFields(app),
       requirements: version.requirements,
     })),
   );
@@ -412,6 +425,7 @@ export const makeApps = (
     beforeWrite?: (app: AppBeforeWrite, files: SourceFiles) => Effect.Effect<void, E>,
   ) =>
     Effect.gen(function* () {
+      const importedIcons = (yield* ImportedServerIcons) ?? null;
       const checkedFiles =
         beforeWrite === undefined || input.app === undefined
           ? undefined
@@ -591,7 +605,10 @@ export const makeApps = (
               fileCount: files.length,
             }),
           );
+          const serverIcons =
+            existing === undefined ? importedIcons : (existing.serverIcons ?? null);
           const app = {
+            ...shownServerIcons({ serverIcons }),
             id: appId,
             code,
             repository: existing === undefined ? null : existing.repository,
@@ -605,6 +622,7 @@ export const makeApps = (
           if (existing === undefined) {
             yield* createApp(tx, {
               ...app,
+              serverIcons,
               name: deployName,
               deploySequence: sequence,
               activatedSequence: sequence,
@@ -920,7 +938,7 @@ export const makeApps = (
           );
           yield* webhookSourcesPending(tx, app.id);
           return {
-            ...Struct.omit(app, ["deploySequence", "activatedSequence"]),
+            ...shownFields(app),
             activeVersion: version.id,
             requirements: version.requirements,
           };

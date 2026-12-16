@@ -1,0 +1,4 @@
+{
+  "fails": "server",
+  "why": "The server's icon comes before the app's own, so an app that declares an icon still shows the server's."
+}

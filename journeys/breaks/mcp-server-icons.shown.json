@@ -1,0 +1,4 @@
+{
+  "fails": "app",
+  "why": "The app's picture never considers the server's icon, so the app's page shows the generic picture."
+}

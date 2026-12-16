@@ -1,0 +1,4 @@
+{
+  "fails": "dark",
+  "why": "The light icon is chosen for both device settings, so the app still shows it under a dark one."
+}

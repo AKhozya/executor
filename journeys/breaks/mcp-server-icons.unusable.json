@@ -1,0 +1,4 @@
+{
+  "fails": "skipped",
+  "why": "The first unusable icon ends the server's list, so the app with a usable icon after it shows the generic picture."
+}

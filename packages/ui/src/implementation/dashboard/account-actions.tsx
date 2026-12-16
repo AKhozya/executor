@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, MoreHorizontalIcon } from "@hugeicons/core-free-icons";
 import type { AccountDetail, AccountSummary, FailureProps } from "../../contracts/dashboard.ts";
 import { providerDisplayUrl } from "../../contracts/dashboard.ts";
+import { accountIconSources } from "../../contracts/icons.ts";
 import { Button } from "../components/button.tsx";
 import { Input } from "../components/input.tsx";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../components/dialog.tsx";
@@ -80,7 +81,11 @@ export function AccountDialogIdentity({ data }: { readonly data: AccountDetail }
   const { account, provider } = data;
   return (
     <div className="flex items-center gap-3 min-w-0">
-      <ProviderIcon name={provider.definition.name} url={providerDisplayUrl(provider.definition)} />
+      <ProviderIcon
+        name={provider.definition.name}
+        url={providerDisplayUrl(provider.definition)}
+        preferred={[accountIconSources(data.apps)]}
+      />
       <div className="min-w-0 wrap-anywhere">
         <div className="text-sm font-medium">{account.label || "Unnamed account"}</div>
         <div className="text-xs text-muted-foreground">

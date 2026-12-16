@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If reading the app's tools saves the icons it already had, the app never takes up the server's changed icon."
+}

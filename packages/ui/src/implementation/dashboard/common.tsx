@@ -9,6 +9,7 @@ import {
   catalogIconSources,
   faviconUrl,
   noCatalogIcons,
+  serverIconSources,
   type AppIconSources,
   type CatalogIcons,
 } from "../../contracts/icons.ts";
@@ -19,6 +20,7 @@ import { Input } from "@executor-js/ui/components/input";
 import { cn } from "@executor-js/ui/lib/utils";
 import { Skeleton } from "../components/skeleton.tsx";
 const noIcons = Atom.make(noCatalogIcons);
+const sourcesKey = ({ light, dark }: AppIconSources) => `${light} ${dark}`;
 
 const useCatalogIcons = (): CatalogIcons => {
   const dashboard = useOptionalDashboard();
@@ -46,31 +48,37 @@ export function ProviderIcon({
   url,
   icons,
   large = false,
-  declared = null,
+  preferred = [],
   pending = false,
 }: {
   readonly name: string;
   readonly url?: string | null | undefined;
   readonly icons?: readonly CatalogIcon[] | undefined;
   readonly large?: boolean;
-  readonly declared?: AppIconSources | null;
+  readonly preferred?: readonly (AppIconSources | null)[];
   readonly pending?: boolean;
 }) {
   const catalogIcons = useCatalogIcons();
   const [failed, setFailed] = useState<readonly string[]>([]);
+  const [loaded, setLoaded] = useState<string | null>(null);
   const normalized = name.toLowerCase().trim();
   const fetchSize = 64;
   const catalog = icons ?? catalogIcons.byName.get(normalized) ?? undefined;
   const domain = url ?? (/^[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(normalized) ? normalized : null);
   const source = normalized === "executor" ? "/favicon.png" : faviconUrl(domain, fetchSize);
-  const sources = declared ?? catalogIconSources(catalog);
-  const waiting = sources === null && (pending || (icons === undefined && !catalogIcons.settled));
-  const own = sources !== null && !failed.includes(sources.light) ? sources : null;
+  const candidates = [...preferred, catalogIconSources(catalog)]
+    .filter((sources) => sources !== null)
+    .filter((sources) => !failed.includes(sourcesKey(sources)));
+  const own =
+    candidates.find((sources) => sources.mayBeMissing !== true || loaded === sources.light) ?? null;
+  const first = candidates[0] ?? null;
+  const checking = first === own ? null : first;
+  const waiting = own === null && (pending || (icons === undefined && !catalogIcons.settled));
   const icon =
     own === null && !waiting && source !== null && !failed.includes(source) ? source : null;
   const fail = (key: string) => () =>
     setFailed((current) => (current.includes(key) ? current : [...current, key]));
-  return (
+  const picture = (
     <span
       className={cn(
         "provider-icon inline-flex size-8.5 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-border bg-background [&_img]:size-[70%] [&_img]:object-contain [&_>_svg]:size-1/2 max-[740px]:[.catalog-row_>_&]:row-[1_/_3]",
@@ -79,7 +87,7 @@ export function ProviderIcon({
       aria-hidden
     >
       {own ? (
-        <picture className="contents">
+        <picture className="contents" key={sourcesKey(own)}>
           {own.dark !== own.light && (
             <source
               media="(prefers-color-scheme: dark)"
@@ -93,7 +101,12 @@ export function ProviderIcon({
             height={fetchSize}
             referrerPolicy="no-referrer"
             data-icon="app"
-            onError={fail(own.light)}
+            ref={(image) => {
+              const mayHaveFailedBeforeHydration =
+                image?.complete === true && image.naturalWidth === 0;
+              if (mayHaveFailedBeforeHydration) image.decode().catch(fail(sourcesKey(own)));
+            }}
+            onError={fail(sourcesKey(own))}
           />
         </picture>
       ) : icon ? (
@@ -112,6 +125,25 @@ export function ProviderIcon({
       )}
     </span>
   );
+  return (
+    <>
+      {picture}
+      {checking !== null && (
+        <img
+          key={checking.light}
+          src={checking.light}
+          alt=""
+          hidden
+          referrerPolicy="no-referrer"
+          ref={(image) => {
+            if (image?.complete === true && image.naturalWidth > 0) setLoaded(checking.light);
+          }}
+          onLoad={() => setLoaded(checking.light)}
+          onError={fail(sourcesKey(checking))}
+        />
+      )}
+    </>
+  );
 }
 
 export function AppIcon({
@@ -125,35 +157,24 @@ export function AppIcon({
 }) {
   const provider = app && accountNeeds(app)[0]?.definition;
   const { sources, pending } = useAppIconSources(app);
+  const server = serverIconSources(app);
   const dashboard = useOptionalDashboard();
-  const retained =
-    sources === null && !pending && app !== undefined && isDeployed(app)
+  const shipped =
+    (sources === null || server !== null) && !pending && app !== undefined && isDeployed(app)
       ? dashboard?.appIconUrl?.(app)
       : undefined;
-  const [loaded, setLoaded] = useState<string | null>(null);
-  const shown = retained !== undefined && loaded === retained ? retained : null;
   return (
-    <>
-      <ProviderIcon
-        name={provider?.name ?? app?.name ?? name ?? "App"}
-        url={providerDisplayUrl(provider)}
-        large={large}
-        declared={shown === null ? sources : { light: shown, dark: shown }}
-        pending={pending}
-      />
-      {retained !== undefined && shown === null && (
-        <img
-          src={retained}
-          alt=""
-          hidden
-          referrerPolicy="no-referrer"
-          ref={(image) => {
-            if (image?.complete === true && image.naturalWidth > 0) setLoaded(retained);
-          }}
-          onLoad={() => setLoaded(retained)}
-        />
-      )}
-    </>
+    <ProviderIcon
+      name={provider?.name ?? app?.name ?? name ?? "App"}
+      url={providerDisplayUrl(provider)}
+      large={large}
+      preferred={[
+        sources,
+        shipped === undefined ? null : { light: shipped, dark: shipped, mayBeMissing: true },
+        server,
+      ]}
+      pending={pending}
+    />
   );
 }
 
@@ -173,7 +194,8 @@ export function AppProviderIcon({
       name={provider.name}
       url={providerDisplayUrl(provider)}
       large={large}
-      {...(single ? { declared: sources, pending } : {})}
+      preferred={[single ? sources : null, serverIconSources(app)]}
+      pending={single && pending}
     />
   );
 }

@@ -380,6 +380,12 @@ GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.i
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.icons?[]: closed object
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.sql?: true
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements: closed object
+GET /dashboard/api/accounts/:account  200 application/json.apps[].serverIcons?: Array<closed object> (maxItems 8)
+GET /dashboard/api/accounts/:account  200 application/json.apps[].serverIcons?[].mimeType?: string
+GET /dashboard/api/accounts/:account  200 application/json.apps[].serverIcons?[].sizes?: Array<string>
+GET /dashboard/api/accounts/:account  200 application/json.apps[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /dashboard/api/accounts/:account  200 application/json.apps[].serverIcons?[].theme?: "light" | "dark"
+GET /dashboard/api/accounts/:account  200 application/json.apps[].serverIcons?[]: closed object
 GET /dashboard/api/accounts/:account  200 application/json.apps[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /dashboard/api/accounts/:account  200 application/json.apps[]: closed object
 GET /dashboard/api/accounts/:account  200 application/json.canManage: boolean
@@ -915,6 +921,12 @@ GET /dashboard/api/apps/:app  200 application/json.app.requirements.icons?[].the
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.icons?[]: closed object
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.sql?: true
 GET /dashboard/api/apps/:app  200 application/json.app.requirements: closed object
+GET /dashboard/api/apps/:app  200 application/json.app.serverIcons?: Array<closed object> (maxItems 8)
+GET /dashboard/api/apps/:app  200 application/json.app.serverIcons?[].mimeType?: string
+GET /dashboard/api/apps/:app  200 application/json.app.serverIcons?[].sizes?: Array<string>
+GET /dashboard/api/apps/:app  200 application/json.app.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /dashboard/api/apps/:app  200 application/json.app.serverIcons?[].theme?: "light" | "dark"
+GET /dashboard/api/apps/:app  200 application/json.app.serverIcons?[]: closed object
 GET /dashboard/api/apps/:app  200 application/json.app.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /dashboard/api/apps/:app  200 application/json.app: closed object
 GET /dashboard/api/apps/:app  200 application/json.canDelete: boolean
@@ -1973,6 +1985,12 @@ GET /dashboard/api/overview  200 application/json.apps[].requirements.icons?[].t
 GET /dashboard/api/overview  200 application/json.apps[].requirements.icons?[]: closed object
 GET /dashboard/api/overview  200 application/json.apps[].requirements.sql?: true
 GET /dashboard/api/overview  200 application/json.apps[].requirements: closed object
+GET /dashboard/api/overview  200 application/json.apps[].serverIcons?: Array<closed object> (maxItems 8)
+GET /dashboard/api/overview  200 application/json.apps[].serverIcons?[].mimeType?: string
+GET /dashboard/api/overview  200 application/json.apps[].serverIcons?[].sizes?: Array<string>
+GET /dashboard/api/overview  200 application/json.apps[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /dashboard/api/overview  200 application/json.apps[].serverIcons?[].theme?: "light" | "dark"
+GET /dashboard/api/overview  200 application/json.apps[].serverIcons?[]: closed object
 GET /dashboard/api/overview  200 application/json.apps[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /dashboard/api/overview  200 application/json.apps[]: closed object
 GET /dashboard/api/overview  200 application/json.links: Array<closed object>
@@ -2290,6 +2308,12 @@ PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.icons?[].
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.icons?[]: closed object
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.sql?: true
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements: closed object
+PATCH /dashboard/api/apps/:app/name  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+PATCH /dashboard/api/apps/:app/name  200 application/json.serverIcons?[].mimeType?: string
+PATCH /dashboard/api/apps/:app/name  200 application/json.serverIcons?[].sizes?: Array<string>
+PATCH /dashboard/api/apps/:app/name  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+PATCH /dashboard/api/apps/:app/name  200 application/json.serverIcons?[].theme?: "light" | "dark"
+PATCH /dashboard/api/apps/:app/name  200 application/json.serverIcons?[]: closed object
 PATCH /dashboard/api/apps/:app/name  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 PATCH /dashboard/api/apps/:app/name  200 application/json: closed object
 PATCH /dashboard/api/apps/:app/name  api middleware DashboardAccess
@@ -2977,6 +3001,12 @@ POST /dashboard/api/apps/import  200 application/json.requirements.icons?[].them
 POST /dashboard/api/apps/import  200 application/json.requirements.icons?[]: closed object
 POST /dashboard/api/apps/import  200 application/json.requirements.sql?: true
 POST /dashboard/api/apps/import  200 application/json.requirements: closed object
+POST /dashboard/api/apps/import  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+POST /dashboard/api/apps/import  200 application/json.serverIcons?[].mimeType?: string
+POST /dashboard/api/apps/import  200 application/json.serverIcons?[].sizes?: Array<string>
+POST /dashboard/api/apps/import  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /dashboard/api/apps/import  200 application/json.serverIcons?[].theme?: "light" | "dark"
+POST /dashboard/api/apps/import  200 application/json.serverIcons?[]: closed object
 POST /dashboard/api/apps/import  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /dashboard/api/apps/import  200 application/json: closed object
 POST /dashboard/api/apps/import  api middleware DashboardAccess
@@ -3269,6 +3299,12 @@ POST /dashboard/api/catalog/import  200 application/json.requirements.icons?[].t
 POST /dashboard/api/catalog/import  200 application/json.requirements.icons?[]: closed object
 POST /dashboard/api/catalog/import  200 application/json.requirements.sql?: true
 POST /dashboard/api/catalog/import  200 application/json.requirements: closed object
+POST /dashboard/api/catalog/import  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+POST /dashboard/api/catalog/import  200 application/json.serverIcons?[].mimeType?: string
+POST /dashboard/api/catalog/import  200 application/json.serverIcons?[].sizes?: Array<string>
+POST /dashboard/api/catalog/import  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /dashboard/api/catalog/import  200 application/json.serverIcons?[].theme?: "light" | "dark"
+POST /dashboard/api/catalog/import  200 application/json.serverIcons?[]: closed object
 POST /dashboard/api/catalog/import  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /dashboard/api/catalog/import  200 application/json: closed object
 POST /dashboard/api/catalog/import  api middleware DashboardAccess

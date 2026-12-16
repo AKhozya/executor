@@ -1,0 +1,13 @@
+diff --git a/packages/sdk/src/implementation/tools.ts b/packages/sdk/src/implementation/tools.ts
+index 7991fda..e981aad 100644
+--- a/packages/sdk/src/implementation/tools.ts
++++ b/packages/sdk/src/implementation/tools.ts
+@@ -1263,7 +1263,7 @@ export const makeTools = (
+       yield* query(() =>
+         db.updateMany("apps", {
+           where: (b) => b.and(b("id", "=", id), b("activeDeployment", "=", activeVersion)),
+-          set: { serverIcons: current },
++          set: { serverIcons },
+         }),
+       );
+     }).pipe(

@@ -1,4 +1,4 @@
-import type { WorkflowRunId } from "apps/contracts";
+import { AppIcons, type WorkflowRunId } from "apps/contracts";
 import { appSlug } from "./app-slug.ts";
 /** Persisted records. Decode database results with these schemas before use. */
 import { Effect, Schema, Struct } from "effect";
@@ -51,7 +51,12 @@ export type StoredVersion = typeof StoredVersion.Type;
  * Public App.requirements is read from that version rather than duplicated.
  */
 export const StoredApp = Schema.Struct({
-  ...AppFields.mapFields(Struct.omit(["requirements"])).fields,
+  ...AppFields.mapFields(Struct.omit(["requirements", "serverIcons"])).fields,
+  /**
+   * Null for an app that was not created from an MCP server's URL, which never gets server icons.
+   * An app that was keeps a list, empty while its server has shown no usable icon.
+   */
+  serverIcons: Schema.optionalKey(Schema.NullOr(AppIcons)),
   deploySequence: Schema.Int,
   activatedSequence: Schema.Int,
 })

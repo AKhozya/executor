@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the first unusable icon ends the list instead of being skipped, the usable icons after it are lost."
+}

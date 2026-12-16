@@ -10,7 +10,7 @@ import type { ResourceLifecycle } from "../contracts/executor.ts";
 import type { NewFormatAccounts, NewFormatRequirement } from "../contracts/new-format-accounts.ts";
 import { StorageError, type AccountConnectionId, type ProviderId } from "../contracts/shared.ts";
 import type { StoredApp, StoredConnectionTarget } from "../contracts/storage.ts";
-import { lockApp, storedApp, storedVersion } from "./apps.ts";
+import { lockApp, shownServerIcons, storedApp, storedVersion } from "./apps.ts";
 import { query, type Query } from "./database.ts";
 
 type TargetFormat = NonNullable<StoredConnectionTarget["format"]> | "old";
@@ -93,6 +93,12 @@ export const targetProvider = (
       ? { id: provider, definition: required.definition }
       : undefined;
   });
+
+export const targetServerIcons = (db: Query, target: StoredConnectionTarget) =>
+  storedApp(db, { app: target.app, owner: target.owner }).pipe(
+    Effect.map(shownServerIcons),
+    Effect.catchTag("AppNotFound", () => Effect.succeed({})),
+  );
 
 export const requireTargetProvider = (
   db: Query,

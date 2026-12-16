@@ -2,7 +2,7 @@ import { Atom, AsyncResult } from "effect/reactivity";
 import { Option } from "effect";
 import { getDomain } from "tldts";
 import type { CatalogIcon, CatalogListing } from "@executor-js/catalog/contracts";
-import type { AppRequirements } from "@executor-js/sdk";
+import type { App, AppRequirements } from "@executor-js/sdk";
 import type { Query } from "./dashboard.ts";
 
 export const faviconUrl = (url: string | null | undefined, size: number): string | null => {
@@ -49,6 +49,7 @@ export const catalogIconsAtom = <E>(catalogAtom: Query<CatalogListing, E>) =>
 export interface AppIconSources {
   readonly light: string;
   readonly dark: string;
+  readonly mayBeMissing?: true;
 }
 
 const loadable = (src: string) =>
@@ -71,6 +72,19 @@ const themedSources = (
 
 export const appIconSources = (icons: AppRequirements["icons"]): AppIconSources | null =>
   themedSources((icons ?? []).filter((icon) => loadable(icon.src)));
+
+export const serverIconSources = (
+  app: Pick<App, "serverIcons"> | undefined,
+): AppIconSources | null => appIconSources(app?.serverIcons);
+
+export const accountIconSources = (
+  linkedApps: readonly Pick<App, "serverIcons" | "createdAt">[],
+): AppIconSources | null => {
+  const [firstCreated] = linkedApps
+    .filter((app) => serverIconSources(app) !== null)
+    .toSorted((left, right) => left.createdAt.getTime() - right.createdAt.getTime());
+  return serverIconSources(firstCreated);
+};
 
 export const catalogIconSources = (
   icons: readonly CatalogIcon[] | undefined,

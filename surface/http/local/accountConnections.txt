@@ -262,6 +262,12 @@ GET /v1/account-connections/:connection  200 application/json.target.app: string
 GET /v1/account-connections/:connection  200 application/json.target.format?: "new"
 GET /v1/account-connections/:connection  200 application/json.target.name: string (minLength 1)
 GET /v1/account-connections/:connection  200 application/json.target.requirement: string (minLength 1)
+GET /v1/account-connections/:connection  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+GET /v1/account-connections/:connection  200 application/json.target.serverIcons?[].mimeType?: string
+GET /v1/account-connections/:connection  200 application/json.target.serverIcons?[].sizes?: Array<string>
+GET /v1/account-connections/:connection  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /v1/account-connections/:connection  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+GET /v1/account-connections/:connection  200 application/json.target.serverIcons?[]: closed object
 GET /v1/account-connections/:connection  200 application/json.target: closed object
 GET /v1/account-connections/:connection  200 application/json: closed object
 GET /v1/account-connections/:connection  api middleware executor/RequestRejection
@@ -534,6 +540,12 @@ POST /v1/account-connections  200 application/json.target.app: string (pattern "
 POST /v1/account-connections  200 application/json.target.format?: "new"
 POST /v1/account-connections  200 application/json.target.name: string (minLength 1)
 POST /v1/account-connections  200 application/json.target.requirement: string (minLength 1)
+POST /v1/account-connections  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+POST /v1/account-connections  200 application/json.target.serverIcons?[].mimeType?: string
+POST /v1/account-connections  200 application/json.target.serverIcons?[].sizes?: Array<string>
+POST /v1/account-connections  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /v1/account-connections  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+POST /v1/account-connections  200 application/json.target.serverIcons?[]: closed object
 POST /v1/account-connections  200 application/json.target: closed object
 POST /v1/account-connections  200 application/json: closed object
 POST /v1/account-connections  api middleware executor/RequestRejection
@@ -812,6 +824,12 @@ POST /v1/account-connections/:connection/cancel  200 application/json.target.app
 POST /v1/account-connections/:connection/cancel  200 application/json.target.format?: "new"
 POST /v1/account-connections/:connection/cancel  200 application/json.target.name: string (minLength 1)
 POST /v1/account-connections/:connection/cancel  200 application/json.target.requirement: string (minLength 1)
+POST /v1/account-connections/:connection/cancel  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+POST /v1/account-connections/:connection/cancel  200 application/json.target.serverIcons?[].mimeType?: string
+POST /v1/account-connections/:connection/cancel  200 application/json.target.serverIcons?[].sizes?: Array<string>
+POST /v1/account-connections/:connection/cancel  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /v1/account-connections/:connection/cancel  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+POST /v1/account-connections/:connection/cancel  200 application/json.target.serverIcons?[]: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.target: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json: closed object
 POST /v1/account-connections/:connection/cancel  api middleware executor/RequestRejection
@@ -1105,6 +1123,12 @@ POST /v1/account-connections/oauth/find  200 application/json.target.app: string
 POST /v1/account-connections/oauth/find  200 application/json.target.format?: "new"
 POST /v1/account-connections/oauth/find  200 application/json.target.name: string (minLength 1)
 POST /v1/account-connections/oauth/find  200 application/json.target.requirement: string (minLength 1)
+POST /v1/account-connections/oauth/find  200 application/json.target.serverIcons?: Array<closed object> (maxItems 8)
+POST /v1/account-connections/oauth/find  200 application/json.target.serverIcons?[].mimeType?: string
+POST /v1/account-connections/oauth/find  200 application/json.target.serverIcons?[].sizes?: Array<string>
+POST /v1/account-connections/oauth/find  200 application/json.target.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /v1/account-connections/oauth/find  200 application/json.target.serverIcons?[].theme?: "light" | "dark"
+POST /v1/account-connections/oauth/find  200 application/json.target.serverIcons?[]: closed object
 POST /v1/account-connections/oauth/find  200 application/json.target: closed object
 POST /v1/account-connections/oauth/find  200 application/json: closed object
 POST /v1/account-connections/oauth/find  api middleware executor/RequestRejection

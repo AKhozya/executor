@@ -1,0 +1,4 @@
+{
+  "fails": "after",
+  "why": "Reading the app's tools saves the icons it already had, so the server's changed icon never appears."
+}

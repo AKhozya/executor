@@ -17,6 +17,7 @@ import type {
   HostedOAuthSignIn,
   HostedOAuthStartResult,
 } from "@executor-js/hosted-server";
+import { serverIconSources, type AppIconSources } from "@executor-js/ui/contracts/icons";
 import { Link } from "@tanstack/react-router";
 import { createContext, useContext, useRef } from "react";
 import { AtomRegistry } from "effect/reactivity";
@@ -90,6 +91,7 @@ export function ConnectionFields({
     <HostedAccountForm
       provider={connection.provider}
       app={connection.checkable ? connection.target.app : undefined}
+      icon={serverIconSources(connection.target)}
       {...(connection.reconnectAccount ? { account: connection.reconnectAccount } : {})}
       redirectUri={connection.redirectUri}
       initialMethod={initialMethod}
@@ -131,9 +133,11 @@ export function HostedAccountForm<A extends HostedOAuthSignIn>({
   onAuthorized,
   onPendingChange,
   app,
+  icon,
 }: {
   readonly provider: Provider;
   readonly app?: AppId | null | undefined;
+  readonly icon: AppIconSources | null;
   readonly account?: Account;
   readonly redirectUri: string;
   readonly initialMethod?: string | undefined;
@@ -169,7 +173,7 @@ export function HostedAccountForm<A extends HostedOAuthSignIn>({
   }>(undefined);
   const saved = (value: Account) => {
     if (!account)
-      requestName({ organization, account: value.id, saved: { account: value, provider } });
+      requestName({ organization, account: value.id, saved: { account: value, provider, icon } });
     onSaved(value);
   };
   const savedClient = (

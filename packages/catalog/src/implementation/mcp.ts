@@ -139,7 +139,7 @@ export const generateMcpApp = (
   Effect.gen(function* () {
     const url = yield* mcpUrl(input.url, host.egress.policy);
     const discovery = yield* mcpUrl(input.oauthDiscoveryUrl ?? url, host.egress.policy);
-    const detection = yield* detectMcpAccess({ url, discovery }, host);
+    const { detection, serverIcons } = yield* detectMcpAccess({ url, discovery }, host);
     type Decision = Effect.Effect<McpSourceAccess, CatalogImportFailed>;
     const failed = (failure: {
       readonly code: CatalogImportFailed["code"];
@@ -155,5 +155,5 @@ export const generateMcpApp = (
       CredentialsRequired: (required) => failed(credentialsRequired(required)),
       Undetermined: (unknown) => failed(undetermined(unknown)),
     });
-    return yield* generateMcpSource(input.name, url, access);
+    return { ...(yield* generateMcpSource(input.name, url, access)), serverIcons };
   }).pipe(Effect.catchTag("TemplateError", (error) => Effect.fail(fail(error.code, error.reason))));

@@ -3,6 +3,7 @@ import { useAtomSet } from "@effect/atom-react";
 import { useState, type ReactNode } from "react";
 import type { Account, AccountScope, AppId, VersionId, Provider } from "@executor-js/sdk";
 import { providerDisplayUrl } from "@executor-js/ui/contracts/dashboard";
+import type { AppIconSources } from "@executor-js/ui/contracts/icons";
 import { AccountForm as SharedAccountForm } from "@executor-js/ui/dashboard/account-form";
 import { accountToNameAtom, checkCredentialsAtom } from "../../contracts/accounts.ts";
 import { appConnectionAtoms } from "../../contracts/app-connections.ts";
@@ -18,6 +19,7 @@ export function AppAccountForm({
   requirement,
   provider,
   account,
+  icon = null,
   checkWith,
   header,
   actions,
@@ -30,6 +32,7 @@ export function AppAccountForm({
   readonly requirement: string;
   readonly provider: Provider;
   readonly account?: Account | undefined;
+  readonly icon?: AppIconSources | null;
   readonly checkWith?: boolean;
   readonly header?: ReactNode;
   readonly actions?: ReactNode;
@@ -50,7 +53,7 @@ export function AppAccountForm({
   const requestName = useAtomSet(accountToNameAtom);
   const saved = (saved: Account) => {
     if (account === undefined)
-      requestName({ account: saved.id, saved: { account: saved, provider }, app });
+      requestName({ account: saved.id, saved: { account: saved, provider, icon }, app });
     onSaved(saved);
   };
   return (
@@ -68,6 +71,7 @@ export function AppAccountForm({
             <ProviderIcon
               name={provider.definition.name}
               url={providerDisplayUrl(provider.definition)}
+              preferred={[icon]}
               large
             />
             <h2>{provider.definition.name}</h2>

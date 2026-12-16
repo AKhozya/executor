@@ -1,0 +1,12 @@
+diff --git a/packages/ui/src/implementation/dashboard/common.tsx b/packages/ui/src/implementation/dashboard/common.tsx
+index 44920fa..83316c0 100644
+--- a/packages/ui/src/implementation/dashboard/common.tsx
++++ b/packages/ui/src/implementation/dashboard/common.tsx
+@@ -169,6 +169,7 @@ export function AppIcon({
+       url={providerDisplayUrl(provider)}
+       large={large}
+       preferred={[
++        server,
+         sources,
+         shipped === undefined ? null : { light: shipped, dark: shipped, mayBeMissing: true },
+         server,

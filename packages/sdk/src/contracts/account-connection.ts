@@ -1,4 +1,5 @@
 import { UserFacingError } from "@executor-js/utils/user-facing-error";
+import { AppIcons } from "apps/contracts";
 /** Pending account setup shared by browser forms, OAuth, and other SDK consumers. */
 import { Schema } from "effect";
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api";
@@ -166,7 +167,11 @@ export const AccountConnection = Schema.Struct({
   owner: OwnerId,
   provider: Provider,
   reconnectAccount: Schema.NullOr(Account),
-  target: AccountConnectionDestination,
+  target: Schema.Struct({
+    ...AccountConnectionDestination.fields,
+    /** The target app's current `serverIcons`, so the page can show the account's picture. */
+    serverIcons: Schema.optionalKey(AppIcons),
+  }),
   createdAt: Schema.Date,
   expiresAt: Schema.Date,
   state: AccountConnectionState,

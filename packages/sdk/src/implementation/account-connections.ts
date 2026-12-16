@@ -27,6 +27,7 @@ import {
   captureConnectionTarget,
   requireTargetProvider,
   targetProvider,
+  targetServerIcons,
 } from "./connection-target.ts";
 import { query, transaction, type Query } from "./database.ts";
 
@@ -48,6 +49,7 @@ export const makeAccountConnections = (
     row: Pick<ConnectionRow, "id" | "owner" | "target" | "createdAt" | "expiresAt" | "state">,
     provider: Provider,
     reconnectAccount: Account | null,
+    icons: Effect.Success<ReturnType<typeof targetServerIcons>>,
   ) => ({
     id: row.id,
     owner: row.owner,
@@ -58,6 +60,7 @@ export const makeAccountConnections = (
       requirement: row.target.requirement,
       name: row.target.name,
       ...(row.target.format === "new" ? { format: "new" as const } : {}),
+      ...icons,
     },
     createdAt: row.createdAt,
     expiresAt: row.expiresAt,
@@ -74,6 +77,7 @@ export const makeAccountConnections = (
               account: row.reconnectAccount,
               owner: row.owner,
             }),
+        yield* targetServerIcons(db, row.target),
       );
     });
   const endedProvider = (row: ConnectionRow) =>
@@ -136,7 +140,12 @@ export const makeAccountConnections = (
           resolved.id,
           lifecycle?.newFormatAccounts,
         );
-        return describe(created, shown ?? resolved, reconnectAccount);
+        return describe(
+          created,
+          shown ?? resolved,
+          reconnectAccount,
+          yield* targetServerIcons(db, destination.snapshot),
+        );
       }).pipe(Effect.withSpan("sdk.connections.create")),
     cancel: (input: typeof GetAccountConnection.Type) =>
       transaction(db, (tx) =>

@@ -19,7 +19,7 @@ export {
   catalogFeedSetting,
 } from "./catalog.ts";
 export { customSetupRecovery, unknownEntryRecovery } from "./setup.ts";
-export type { Catalog, CatalogHost, CatalogSource } from "./catalog.ts";
+export type { Catalog, CatalogHost, CatalogSource, PreparedMcpApp } from "./catalog.ts";
 export { CustomAppInput, ImportUrl } from "./imports.ts";
 export {
   McpAnswer,

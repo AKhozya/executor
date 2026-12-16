@@ -2,7 +2,7 @@ import { Config, Schema, SchemaGetter, type Effect } from "effect";
 import { ApiError } from "@executor-js/utils/api-error";
 import { UserFacingError } from "@executor-js/utils/user-facing-error";
 import { TemplateErrorCode } from "@executor-js/app-templates/contracts";
-import { AppCopyOrigin, SourceFiles } from "@executor-js/sdk";
+import { AppCopyOrigin, SourceFiles, type App } from "@executor-js/sdk";
 import type { HostEgress } from "@executor-js/utils/url-policy";
 import type { CustomAppInput } from "./imports.ts";
 import { McpDetection } from "./detection.ts";
@@ -70,6 +70,9 @@ export const PreparedApp = Schema.Struct({
   origin: Schema.optionalKey(AppCopyOrigin),
 });
 export type PreparedApp = typeof PreparedApp.Type;
+export interface PreparedMcpApp extends PreparedApp {
+  readonly serverIcons: NonNullable<App["serverIcons"]>;
+}
 export const officialCatalogUrl = "https://catalog.executor.sh/index.json";
 export const catalogFeedSetting = Config.String("EXECUTOR_CATALOG_URL").pipe(
   Config.withDefault(officialCatalogUrl),
@@ -182,5 +185,5 @@ export interface Catalog {
   readonly prepare: (
     input: CatalogImport,
   ) => Effect.Effect<PreparedApp, CatalogImportFailed | CatalogUnavailable>;
-  readonly custom: (input: CustomAppInput) => Effect.Effect<PreparedApp, CatalogImportFailed>;
+  readonly custom: (input: CustomAppInput) => Effect.Effect<PreparedMcpApp, CatalogImportFailed>;
 }

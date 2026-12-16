@@ -2,6 +2,7 @@ import type { Account, AccountHealth, AppId, Provider } from "@executor-js/sdk";
 import { Exit, type Cause } from "effect";
 import { useState, type ComponentType, type ReactNode } from "react";
 import { providerDisplayUrl, type FailureProps } from "../../contracts/dashboard.ts";
+import type { AppIconSources } from "../../contracts/icons.ts";
 import { Button } from "../components/button.tsx";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../components/dialog.tsx";
 import { Input } from "../components/input.tsx";
@@ -16,7 +17,11 @@ import { ProviderIcon } from "./common.tsx";
 export interface AccountToName {
   readonly account: Account["id"];
   readonly app?: AppId;
-  readonly saved?: { readonly account: Pick<Account, "label">; readonly provider: Provider };
+  readonly saved?: {
+    readonly account: Pick<Account, "label">;
+    readonly provider: Provider;
+    readonly icon: AppIconSources | null;
+  };
 }
 
 export const suggestedAccountName = (health: AccountHealth | undefined) =>
@@ -51,13 +56,20 @@ export function NameAccountModal({
   );
 }
 
-export function NameAccountHeader({ provider }: { readonly provider?: Provider | undefined }) {
+export function NameAccountHeader({
+  provider,
+  icon = null,
+}: {
+  readonly provider?: Provider | undefined;
+  readonly icon?: AppIconSources | null;
+}) {
   return (
     <div className="flex items-center gap-3 pr-7">
       {provider && (
         <ProviderIcon
           name={provider.definition.name}
           url={providerDisplayUrl(provider.definition)}
+          preferred={[icon]}
         />
       )}
       <DialogTitle className="min-w-0 text-base">Name this account</DialogTitle>

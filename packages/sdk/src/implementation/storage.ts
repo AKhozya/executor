@@ -21,7 +21,7 @@ export const makeExecutorStorage = (options: { readonly provider: SqlProvider })
     const sql = yield* SqlClient.SqlClient;
     const reactivity = yield* makeReactiveStore({ namespace: "executor" });
     const client = executorDatabase.client(sqlAdapter({ provider: options.provider }));
-    const db = bindOrm(client.orm("4.0.20"), sql, reactivity);
+    const db = bindOrm(client.orm("4.0.21"), sql, reactivity);
     const checkMigration = Effect.gen(function* () {
       const migrator = yield* client.createMigrator;
       const version = yield* migrator.version;
@@ -67,8 +67,14 @@ export const makeExecutorStorage = (options: { readonly provider: SqlProvider })
       Effect.provideService(SqlClient.SqlClient, sql),
       Effect.mapError(() => new StorageError()),
     );
+    const previous = bindOrm(client.orm("4.0.20"), sql, reactivity);
+    function orm(version: "4.0.21"): typeof db;
+    function orm(version: "4.0.20"): typeof previous;
+    function orm(version: "4.0.20" | "4.0.21") {
+      return version === "4.0.20" ? previous : db;
+    }
     return {
-      orm: (_version: "4.0.20") => db,
+      orm,
       reactivity,
       toolSearch: makeToolSearchStore(sql),
       checkMigration,

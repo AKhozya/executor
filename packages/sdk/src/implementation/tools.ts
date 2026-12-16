@@ -74,6 +74,7 @@ import {
   type VersionId,
 } from "../contracts/shared.ts";
 import type { Account } from "../contracts/account.ts";
+import { usableServerIcons } from "../contracts/server-icons.ts";
 import { OAuthReconnectRequired } from "../contracts/oauth.ts";
 import { GrantReadAhead, type GrantRow, type makeOAuth } from "./oauth.ts";
 import {
@@ -1250,9 +1251,29 @@ export const makeTools = (
           name: ToolName.make(tool.name),
         })),
     });
+  const followServerIcons = (state: InvocationSnapshot, { routers }: ToolListing) =>
+    Effect.gen(function* () {
+      const { id, activeVersion, serverIcons } = state.app;
+      const importedFromServer = serverIcons !== undefined && serverIcons !== null;
+      const readServer = routers.find((router) => router.path === "");
+      if (!importedFromServer || readServer === undefined) return;
+      if (state.version.id !== activeVersion) return;
+      const current = usableServerIcons(readServer.icons);
+      if (JSON.stringify(current) === JSON.stringify(serverIcons)) return;
+      yield* query(() =>
+        db.updateMany("apps", {
+          where: (b) => b.and(b("id", "=", id), b("activeDeployment", "=", activeVersion)),
+          set: { serverIcons: current },
+        }),
+      );
+    }).pipe(
+      Effect.catch(() => Effect.logWarning("An app's server icons were not saved")),
+      Effect.withSpan("sdk.tools.server_icons"),
+    );
   const listingOf = (state: InvocationSnapshot) => (context: InvocationContext) =>
     inspectRenewing(state, context, (context) => runtime.inspect(inspection(state, context))).pipe(
       Effect.map(toListing(state)),
+      Effect.tap((listing) => followServerIcons(state, listing)),
     );
   const readOf = (state: InvocationSnapshot, name: ToolName, kind: ToolKind | undefined) =>
     kind === "query"
@@ -1305,6 +1326,7 @@ export const makeTools = (
         ),
       ),
       Effect.map(toListing(state)),
+      Effect.tap((listing) => followServerIcons(state, listing)),
     );
   return {
     prefetchInvocation,

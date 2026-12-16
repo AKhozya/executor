@@ -26,6 +26,7 @@ import {
   StorageError,
   AppNameTaken,
   HttpUrl,
+  ImportedServerIcons,
   type AccountFieldsInput,
   type AccountScope,
   type AuthMethodName,
@@ -718,11 +719,9 @@ export const dashboard = (
           const existing = yield* executor.apps.list({ owner, name: input.name });
           if (existing.length > 0) return yield* new AppNameTaken({ owner, name: input.name });
           const generated = yield* appCatalog.custom(input);
-          const { app } = yield* executor.apps.deploy({
-            owner,
-            name: input.name,
-            files: generated.files,
-          });
+          const { app } = yield* executor.apps
+            .deploy({ owner, name: input.name, files: generated.files })
+            .pipe(Effect.provideService(ImportedServerIcons, generated.serverIcons));
           return app;
         }),
       )

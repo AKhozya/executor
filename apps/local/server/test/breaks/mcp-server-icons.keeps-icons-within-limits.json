@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the first icon past the size limit ends the list instead of being skipped, the smaller icon after it is lost."
+}

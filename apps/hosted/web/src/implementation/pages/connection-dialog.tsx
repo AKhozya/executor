@@ -2,7 +2,7 @@ import { leaveDocument } from "@executor-js/ui/hooks/settle";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { actingOrganizationHeader } from "../../contracts/organization-reference.ts";
 import { useNavigate } from "@tanstack/react-router";
-import { AccountConnectionId, type AppId, type Provider } from "@executor-js/sdk";
+import { AccountConnectionId, type App, type AppId, type Provider } from "@executor-js/sdk";
 import { Option } from "effect";
 import {
   Dialog,
@@ -12,6 +12,7 @@ import {
 } from "@executor-js/ui/components/dialog";
 import { ProviderIcon } from "@executor-js/ui/dashboard/common";
 import { providerDisplayUrl } from "@executor-js/ui/contracts/dashboard";
+import { serverIconSources } from "@executor-js/ui/contracts/icons";
 import { DetailSkeleton } from "@executor-js/ui/dashboard/loading";
 import { savedCheckText } from "@executor-js/ui/dashboard/account-check-copy";
 import { Button } from "@executor-js/ui/components/button";
@@ -49,16 +50,22 @@ export function ConnectionModal({
 
 export function ConnectionDialogHeader({
   provider,
+  app,
   action,
   notice,
 }: {
   readonly provider: Provider;
+  readonly app: Pick<App, "serverIcons">;
   readonly action: "Connect" | "Reconnect";
   readonly notice?: string | undefined;
 }) {
   return (
     <div className="flex items-center gap-3 pr-7">
-      <ProviderIcon name={provider.definition.name} url={providerDisplayUrl(provider.definition)} />
+      <ProviderIcon
+        name={provider.definition.name}
+        url={providerDisplayUrl(provider.definition)}
+        preferred={[serverIconSources(app)]}
+      />
       <div className="min-w-0">
         <DialogTitle className="text-base wrap-anywhere">
           {action} {provider.definition.name}
@@ -183,6 +190,7 @@ function ResumedConnectionDialog({
       {connection ? (
         <ConnectionDialogHeader
           provider={connection.provider}
+          app={connection.target}
           action={connection.reconnectAccount ? "Reconnect" : "Connect"}
         />
       ) : (

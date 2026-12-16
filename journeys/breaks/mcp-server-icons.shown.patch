@@ -1,0 +1,12 @@
+diff --git a/packages/ui/src/implementation/dashboard/common.tsx b/packages/ui/src/implementation/dashboard/common.tsx
+index 44920fa..0c0f2a6 100644
+--- a/packages/ui/src/implementation/dashboard/common.tsx
++++ b/packages/ui/src/implementation/dashboard/common.tsx
+@@ -171,7 +171,6 @@ export function AppIcon({
+       preferred={[
+         sources,
+         shipped === undefined ? null : { light: shipped, dark: shipped, mayBeMissing: true },
+-        server,
+       ]}
+       pending={pending}
+     />

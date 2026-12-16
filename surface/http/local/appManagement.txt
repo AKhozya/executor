@@ -518,6 +518,12 @@ GET /api/apps  200 application/json[].requirements.icons?[].theme?: "light" | "d
 GET /api/apps  200 application/json[].requirements.icons?[]: closed object
 GET /api/apps  200 application/json[].requirements.sql?: true
 GET /api/apps  200 application/json[].requirements: closed object
+GET /api/apps  200 application/json[].serverIcons?: Array<closed object> (maxItems 8)
+GET /api/apps  200 application/json[].serverIcons?[].mimeType?: string
+GET /api/apps  200 application/json[].serverIcons?[].sizes?: Array<string>
+GET /api/apps  200 application/json[].serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+GET /api/apps  200 application/json[].serverIcons?[].theme?: "light" | "dark"
+GET /api/apps  200 application/json[].serverIcons?[]: closed object
 GET /api/apps  200 application/json[].slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 GET /api/apps  200 application/json[]: closed object
 GET /api/apps  api middleware executor/RequestRejection
@@ -1186,6 +1192,12 @@ POST /api/apps  200 application/json.requirements.icons?[].theme?: "light" | "da
 POST /api/apps  200 application/json.requirements.icons?[]: closed object
 POST /api/apps  200 application/json.requirements.sql?: true
 POST /api/apps  200 application/json.requirements: closed object
+POST /api/apps  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+POST /api/apps  200 application/json.serverIcons?[].mimeType?: string
+POST /api/apps  200 application/json.serverIcons?[].sizes?: Array<string>
+POST /api/apps  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /api/apps  200 application/json.serverIcons?[].theme?: "light" | "dark"
+POST /api/apps  200 application/json.serverIcons?[]: closed object
 POST /api/apps  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /api/apps  200 application/json: closed object
 POST /api/apps  api middleware executor/RequestRejection
@@ -1581,6 +1593,12 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.icons?[].theme
 POST /api/apps/:app/deploy  200 application/json.app.requirements.icons?[]: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.sql?: true
 POST /api/apps/:app/deploy  200 application/json.app.requirements: closed object
+POST /api/apps/:app/deploy  200 application/json.app.serverIcons?: Array<closed object> (maxItems 8)
+POST /api/apps/:app/deploy  200 application/json.app.serverIcons?[].mimeType?: string
+POST /api/apps/:app/deploy  200 application/json.app.serverIcons?[].sizes?: Array<string>
+POST /api/apps/:app/deploy  200 application/json.app.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /api/apps/:app/deploy  200 application/json.app.serverIcons?[].theme?: "light" | "dark"
+POST /api/apps/:app/deploy  200 application/json.app.serverIcons?[]: closed object
 POST /api/apps/:app/deploy  200 application/json.app.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /api/apps/:app/deploy  200 application/json.app: closed object
 POST /api/apps/:app/deploy  200 application/json.deployment?.build: string (pattern "^bld_[\\s\\S]+$")
@@ -2067,6 +2085,12 @@ POST /api/apps/copies  200 application/json.requirements.icons?[].theme?: "light
 POST /api/apps/copies  200 application/json.requirements.icons?[]: closed object
 POST /api/apps/copies  200 application/json.requirements.sql?: true
 POST /api/apps/copies  200 application/json.requirements: closed object
+POST /api/apps/copies  200 application/json.serverIcons?: Array<closed object> (maxItems 8)
+POST /api/apps/copies  200 application/json.serverIcons?[].mimeType?: string
+POST /api/apps/copies  200 application/json.serverIcons?[].sizes?: Array<string>
+POST /api/apps/copies  200 application/json.serverIcons?[].src: string (pattern "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$", maxLength 32768)
+POST /api/apps/copies  200 application/json.serverIcons?[].theme?: "light" | "dark"
+POST /api/apps/copies  200 application/json.serverIcons?[]: closed object
 POST /api/apps/copies  200 application/json.slug: string (pattern "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 POST /api/apps/copies  200 application/json: closed object
 POST /api/apps/copies  api middleware executor/RequestRejection

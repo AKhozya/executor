@@ -2,11 +2,12 @@ import { activeId } from "@executor-js/sdk";
 import type { DashboardAccountDetail } from "@executor-js/local-server/contracts";
 import type { AccountRequirement, AccountScope, App } from "@executor-js/sdk";
 import { Button } from "@executor-js/ui/components/button";
+import { accountIconSources } from "@executor-js/ui/contracts/icons";
 import { ProviderIcon } from "../components/common.tsx";
 import { AppAccountForm } from "./account-form.tsx";
 
 export function ReplaceCredentials({
-  data: { account },
+  data: { account, apps },
   app,
   scope,
   slot,
@@ -34,7 +35,12 @@ export function ReplaceCredentials({
       header={
         <>
           <div className="setup-provider flex items-center gap-3.25 [&_h2]:text-[16px] [&_h2]:[font-weight:550] [&_>_div]:min-w-0 [&_>_div]:wrap-anywhere">
-            <ProviderIcon name={account.providerName} url={account.providerUrl} large />
+            <ProviderIcon
+              name={account.providerName}
+              url={account.providerUrl}
+              preferred={[accountIconSources(apps)]}
+              large
+            />
             <h2>{account.label || "Unnamed account"}</h2>
           </div>
           <p className="field-hint text-muted-foreground text-[12px] font-normal leading-[1.5]">

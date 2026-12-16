@@ -1,0 +1,4 @@
+{
+  "fails": "link",
+  "why": "The connection link's page ignores the app's server icon, so it shows the generic picture for the account."
+}

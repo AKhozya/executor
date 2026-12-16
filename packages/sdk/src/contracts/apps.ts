@@ -1,7 +1,7 @@
 import { UserFacingError, type ErrorPresentation } from "@executor-js/utils/user-facing-error";
 import { ApiError } from "@executor-js/utils/api-error";
 import { withLegacyKeys } from "@executor-js/utils/legacy-keys";
-import { DeclaredRequirements } from "apps/contracts";
+import { AppIcons, DeclaredRequirements } from "apps/contracts";
 import { AppSlug } from "./app-slug.ts";
 export { AppSlug, appSlug, appSlugFits } from "./app-slug.ts";
 /** Apps own deployed code and declared requirements. Callers choose accounts for each operation. */
@@ -309,6 +309,12 @@ export const AppFields = Schema.Struct({
    * app has no active version; an app of today's format has no `hostDeployment`.
    */
   hostDeployment: Schema.optionalKey(Schema.String),
+  /**
+   * The usable icons the MCP server publishes, in its order, for an app created from the server's
+   * URL. Absent when it publishes none and for every other app. `requirements.icons` holds only the
+   * icons the app's own code declares.
+   */
+  serverIcons: Schema.optionalKey(AppIcons),
   createdAt: Schema.Date,
 });
 /**

@@ -35,6 +35,8 @@ Search the catalog with `tools.executor.organization.catalog({ query: { search: 
 3. Executor checks the server (showing **Checking server…**) for anonymous access or supported OAuth.
 4. If the server uses OAuth, follow account setup on **Local** or open **Accounts** on **Self-host** and **Cloud**. For an API key or other sign-in method, use the setup prompt with your agent.
 
+The app uses the server's own icon when the server publishes a usable one. An icon declared in the app's code replaces it.
+
 ### 3. From scratch with your agent
 
 1. Connect your agent to the target workspace using **Full access** and choose **All apps** on the hosted MCP consent screen. On Cloud or Self-host, make sure the built-in **Executor** app has a linked account with permission to create and deploy apps. The default managed key is available to organization owners and admins. On Cloud, verify your email first.

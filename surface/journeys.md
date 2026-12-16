@@ -4,9 +4,9 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 
 | Surface         | Behaviors | With a journey | Blocked | Without |
 | --------------- | --------- | -------------- | ------- | ------- |
-| `local-web`     | 137       | 107            | 23      | 7       |
-| `cloud-web`     | 224       | 130            | 88      | 6       |
-| `self-host-web` | 196       | 115            | 75      | 6       |
+| `local-web`     | 141       | 111            | 23      | 7       |
+| `cloud-web`     | 228       | 130            | 88      | 10      |
+| `self-host-web` | 200       | 115            | 75      | 10      |
 | `local-api`     | 27        | 19             | 7       | 1       |
 | `cloud-api`     | 40        | 19             | 9       | 12      |
 | `self-host-api` | 25        | 17             | 7       | 1       |
@@ -45,10 +45,14 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.manage-account/disconnect` (works): blocked: product defect: after Disconnect account, the app's Accounts tab still lists the deleted account as linked on a settled page, while the accounts API already returns none; a reload clears it (2 of 3 probe runs, 3 of 9 journey runs)
 - `accounts.manage-account/disconnect-unused` (works): journey `manage-account.disconnect-unused`
 - `accounts.manage-account/rename` (works): journey `manage-account.rename`
+- `activity.tool-calls/clear-kind` (works): journey `local-activity-kind.clear`
 - `activity.tool-calls/empty` (works): journey `local-activity.empty`
+- `activity.tool-calls/filter-kind` (works): journey `local-activity-kind.writes`
 - `activity.tool-calls/filter-local` (works): journey `local-activity.filter`
+- `activity.tool-calls/kind-in-address` (works): journey `local-activity-kind.link`
 - `activity.tool-calls/list` (works): journey `local-activity.empty`
 - `activity.tool-calls/load-more` (works): journey `local-activity.load-more`
+- `activity.tool-calls/load-more-of-kind` (works): journey `local-activity-kind.load-more`
 - `activity.tool-calls/statuses` (works): journey `local-activity.statuses`
 - `approvals.agent-approvals/approve-in-browser` (works): journey `agent-approvals.browser-approve`
 - `approvals.agent-approvals/cannot-open` (refuses): journey `agent-approvals.cannot-open`
@@ -189,11 +193,15 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.oauth-clients/none-yet` (works): blocked: product defect: nobody can tell when a new organisation is ready: the OAuth clients dialog of an organization with no clients says to add an app that signs in with OAuth only while no app does, and the default Executor app, which signs in with OAuth (its provider's oauth sign-in discovers the instance's own /api), is installed in the background with no signal, so whether Register client is offered or disabled with that reason depends on how far provisioning has got
 - `accounts.oauth-clients/register` (works): journey `hosted-oauth-clients.register-cloud`
 - `accounts.oauth-clients/who-can-use` (works): journey `hosted-oauth-clients.who-can-use-cloud`
+- `activity.tool-calls/clear-kind` (works): none
 - `activity.tool-calls/empty` (works): journey `hosted-activity.empty-cloud`
 - `activity.tool-calls/filter` (works): journey `hosted-activity.filter-cloud`
+- `activity.tool-calls/filter-kind` (works): none
 - `activity.tool-calls/find-by-reference` (works): blocked: product defect: the server waits only 500 ms for the tool call log write (awaitedWriteTimeout in apps/hosted/server/src/implementation/tool-call-log.ts); if the write takes longer it answers without the call reference, and nothing sends the reference later, so the tool runner shows no Call reference for that call (1 of 10 runs on Cloud, with The tool call log write outlasted its caller's wait in Cloud's log); a reference from the tool runner can only be proven with the reference present
+- `activity.tool-calls/kind-in-address` (works): none
 - `activity.tool-calls/list` (works): journey `hosted-activity.empty-cloud`
 - `activity.tool-calls/load-more` (works): journey `hosted-activity.load-more-cloud`
+- `activity.tool-calls/load-more-of-kind` (works): none
 - `activity.tool-calls/statuses` (works): journey `hosted-activity.statuses-cloud`
 - `approvals.agent-approvals/approve-in-browser` (works): journey `hosted-agent-approvals.approve-cloud`
 - `approvals.agent-approvals/cannot-open` (refuses): journey `hosted-agent-approvals.unknown-cloud`
@@ -416,11 +424,15 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.oauth-clients/none-yet` (works): blocked: product defect: nobody can tell when a new organisation is ready: the OAuth clients dialog of an organization with no clients says to add an app that signs in with OAuth only while no app does, and the default Executor app, which signs in with OAuth (its provider's oauth sign-in discovers the instance's own /api), is installed in the background with no signal, so whether Register client is offered or disabled with that reason depends on how far provisioning has got
 - `accounts.oauth-clients/register` (works): journey `hosted-oauth-clients.register-self-host`
 - `accounts.oauth-clients/who-can-use` (works): journey `hosted-oauth-clients.who-can-use-self-host`
+- `activity.tool-calls/clear-kind` (works): none
 - `activity.tool-calls/empty` (works): journey `hosted-activity.empty-self-host`
 - `activity.tool-calls/filter` (works): journey `hosted-activity.filter-self-host`
+- `activity.tool-calls/filter-kind` (works): none
 - `activity.tool-calls/find-by-reference` (works): blocked: product defect: the server waits only 500 ms for the tool call log write (awaitedWriteTimeout in apps/hosted/server/src/implementation/tool-call-log.ts); if the write takes longer it answers without the call reference, and nothing sends the reference later, so the tool runner shows no Call reference for that call (1 of 10 runs on Cloud, with The tool call log write outlasted its caller's wait in Cloud's log); a reference from the tool runner can only be proven with the reference present
+- `activity.tool-calls/kind-in-address` (works): none
 - `activity.tool-calls/list` (works): journey `hosted-activity.empty-self-host`
 - `activity.tool-calls/load-more` (works): journey `hosted-activity.load-more-self-host`
+- `activity.tool-calls/load-more-of-kind` (works): none
 - `activity.tool-calls/statuses` (works): journey `hosted-activity.statuses-self-host`
 - `approvals.agent-approvals/approve-in-browser` (works): journey `hosted-agent-approvals.approve-self-host`
 - `approvals.agent-approvals/cannot-open` (refuses): journey `hosted-agent-approvals.unknown-self-host`

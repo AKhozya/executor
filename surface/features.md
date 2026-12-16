@@ -19,7 +19,7 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 ## Counts
 
 - features: 74
-- behaviors: 385
+- behaviors: 389
 - features on `local-web`: 35
 - features on `cloud-web`: 55
 - features on `self-host-web`: 49
@@ -479,6 +479,18 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 - behavior `api-list` works: With a token, the organization's tool calls are listed the same way the Activity page lists them.
 - behavior `api-list` proof: A call made over MCP appears in the list.
 - behavior `api-list` only on: `cloud-api`, `self-host-api`
+- behavior `filter-kind` works: The Kind filter, directly after Status, offers All kinds, Read, Write and Destructive; the chosen kind narrows the list together with the other filters.
+- behavior `filter-kind` proof: With Write chosen, every listed call has the write badge and the reads are gone.
+- behavior `filter-kind` only on: `local-web`, `cloud-web`, `self-host-web`
+- behavior `kind-in-address` works: The chosen kind is kept in the page address, so a reload or a shared link shows the same calls; an unrecognized kind is ignored.
+- behavior `kind-in-address` proof: Opening the address with the destructive kind lists only destructive calls.
+- behavior `kind-in-address` only on: `local-web`, `cloud-web`, `self-host-web`
+- behavior `clear-kind` works: When no call is of the chosen kind, the page says No tool calls match; Clear filters, the chip and All kinds each restore the list.
+- behavior `clear-kind` proof: After Clear filters, every call is listed and the chip is gone.
+- behavior `clear-kind` only on: `local-web`, `cloud-web`, `self-host-web`
+- behavior `load-more-of-kind` works: With a kind chosen, Load more tool calls adds only older calls of that kind.
+- behavior `load-more-of-kind` proof: After loading more writes, no read is listed.
+- behavior `load-more-of-kind` only on: `local-web`, `cloud-web`, `self-host-web`
 
 ## approvals.agent-approvals
 

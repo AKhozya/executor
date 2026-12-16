@@ -1,0 +1,11 @@
+- main:
+  - text: executor
+  - heading "Connect Repos" [level=1]
+  - paragraph: For Repos
+  - img
+  - text: Your Repos sign-in is only sent to <loopback>.
+  - group "Connection options":
+    - button "Connect Repos"
+    - group: Advanced
+  - paragraph: Credentials go directly to Executor.
+  - button "Cancel"

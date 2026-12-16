@@ -1,0 +1,107 @@
+- link "Skip to content":
+  - /url: "#main"
+- complementary:
+  - link "Executor home":
+    - /url: /apps
+    - text: executor
+  - navigation "Main navigation":
+    - link "Apps 2":
+      - /url: /apps
+    - link "Connections":
+      - /url: /connections
+    - link "Accounts 2":
+      - /url: /accounts
+    - link "Approvals":
+      - /url: /approvals
+    - link "Activity":
+      - /url: /activity
+  - link "Docs":
+    - /url: https://executor.sh/docs/
+  - link "Feedback":
+    - /url: https://github.com/UsefulSoftwareCo/executor/issues
+  - link "Star on GitHub":
+    - /url: https://github.com/UsefulSoftwareCo/executor
+  - text: Development
+- main:
+  - link "Back to apps":
+    - /url: /apps
+    - text: Apps
+  - heading "Repos overview" [level=1]:
+    - link "Repos overview":
+      - /url: /apps/<id:1>
+      - text: Repos
+  - navigation "App navigation":
+    - link "Overview":
+      - /url: /apps/<id:1>?view=overview
+    - link "Accounts":
+      - /url: /apps/<id:1>?view=accounts
+    - link "Tools":
+      - /url: /apps/<id:1>?view=tools
+    - link "Skills":
+      - /url: /apps/<id:1>?view=skills
+    - link "Workflows":
+      - /url: /apps/<id:1>?view=workflows
+    - link "Schedules":
+      - /url: /apps/<id:1>?view=schedules
+    - link "Webhooks":
+      - /url: /apps/<id:1>?view=webhooks
+    - link "Source":
+      - /url: /apps/<id:1>?view=source
+    - link "Versions":
+      - /url: /apps/<id:1>?view=versions
+    - link "Settings":
+      - /url: /apps/<id:1>?view=settings
+  - complementary:
+    - heading "Tools" [level=2]
+    - text: "1"
+    - textbox "Search tools…"
+    - navigation "App tools":
+      - list:
+        - listitem:
+          - button "ping" [pressed]: Ping
+  - heading "ping" [level=2]
+  - button "Copy tool name": Copy name
+  - heading "Ping" [level=2]
+  - code: ping
+  - text: Makes changes
+  - paragraph: Answer a ping
+  - region "Inputs":
+    - heading "Inputs" [level=3]
+    - paragraph: What to provide when using this tool
+    - tablist:
+      - tab "Fields" [selected]
+      - tab "JSON"
+    - tabpanel "Fields":
+      - list:
+        - listitem: Input Group Required
+        - listitem:
+          - text: Account ID
+          - code: <id:2>
+          - text: Set automatically
+  - region "Returns":
+    - heading "Returns" [level=3]
+    - paragraph: What the tool sends back
+    - tablist:
+      - tab "Fields" [selected]
+      - tab "JSON"
+    - tabpanel "Fields":
+      - list:
+        - listitem: Content List of key and value pairs Required
+        - listitem: Structured content Key and value pairs Optional
+        - listitem: Is error Yes or no Optional
+        - listitem:
+          - text: Meta
+          - code: _meta
+          - text: Key and value pairs Optional
+  - heading "Input" [level=3]
+  - tablist "Input format":
+    - tab "Form" [selected]
+    - tab "JSON"
+  - text: Running as Repos as admin (Repos)
+  - tabpanel "Form":
+    - text: Account ID Required
+    - textbox "Account ID" [disabled]: <id:2>
+    - text: Input Required
+    - group "Input"
+  - button "Run tool"
+  - status

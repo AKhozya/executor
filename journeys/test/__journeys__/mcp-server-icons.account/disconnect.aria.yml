@@ -1,0 +1,14 @@
+- main:
+  - status
+- dialog "Disconnect account?":
+  - heading "Disconnect account?" [level=2]
+  - paragraph: Disconnect account? for this saved account.
+  - text: Repos as admin Repos · OAuth
+  - paragraph: This deletes the saved credentials from Executor but does not revoke access at Repos. To end access, revoke it there too.
+  - heading "Used by 1 app" [level=3]
+  - link "Repos":
+    - /url: /apps/<id:1>?view=accounts
+  - paragraph: These apps will need an account selected before they can run.
+  - button "Disconnect account"
+  - button "Cancel"
+  - button "Close"

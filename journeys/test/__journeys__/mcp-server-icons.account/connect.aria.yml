@@ -1,0 +1,14 @@
+- main:
+  - region "App accounts":
+    - button "Copy prompt to add an app account": Copy prompt
+  - status
+- dialog "Connect Repos":
+  - heading "Connect Repos" [level=2]
+  - paragraph: Connect an account for Repos.
+  - heading "Repos" [level=2]
+  - img
+  - text: Your Repos sign-in is only sent to <loopback>.
+  - group "Connection options":
+    - button "Connect Repos"
+    - group: Advanced
+  - button "Close"

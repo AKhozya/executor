@@ -1,0 +1,13 @@
+diff --git a/packages/ui/src/implementation/dashboard/activity.tsx b/packages/ui/src/implementation/dashboard/activity.tsx
+index ce840f0775..8757d478b5 100644
+--- a/packages/ui/src/implementation/dashboard/activity.tsx
++++ b/packages/ui/src/implementation/dashboard/activity.tsx
+@@ -770,7 +770,7 @@ function Choices({
+   return (
+     <DropdownMenuRadioGroup
+       aria-label={facet.label}
+-      value={facet.value ?? all}
++      value={facet.value ?? (facet.name === "kind" ? "" : all)}
+       onValueChange={onChoose}
+     >
+       {facet.none !== undefined && (

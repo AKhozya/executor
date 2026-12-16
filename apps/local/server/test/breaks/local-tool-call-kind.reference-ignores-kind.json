@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind also narrows a reference search, the reference of a change finds nothing while reads are chosen."
+}

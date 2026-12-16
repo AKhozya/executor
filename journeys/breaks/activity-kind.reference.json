@@ -1,0 +1,4 @@
+{
+  "fails": "found",
+  "why": "With only a kind applied, the page no longer says that filters do not apply to a reference."
+}

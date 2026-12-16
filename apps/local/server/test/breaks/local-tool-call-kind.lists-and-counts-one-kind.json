@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If Local ignores the kind parameter, calls of every kind are listed and counted."
+}

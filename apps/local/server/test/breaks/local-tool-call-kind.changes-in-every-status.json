@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If kind=mutation lists only succeeded calls, the failed, denied, expired and waiting changes are missing."
+}

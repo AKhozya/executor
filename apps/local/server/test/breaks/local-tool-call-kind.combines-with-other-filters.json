@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If an app filter replaces the kind filter, the app's reads are listed beside its changes."
+}

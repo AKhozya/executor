@@ -32,6 +32,7 @@ export const toolCallPageAtom = Atom.family((key: ToolCallPageKey) => {
     status: key.status,
     agent: key.agent,
     connection: key.connection,
+    kind: key.kind,
     session: key.session,
     run: key.run,
     search: key.search,

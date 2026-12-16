@@ -1,0 +1,13 @@
+diff --git a/packages/ui/src/implementation/dashboard/activity.tsx b/packages/ui/src/implementation/dashboard/activity.tsx
+index ce840f0775..a876f6cf37 100644
+--- a/packages/ui/src/implementation/dashboard/activity.tsx
++++ b/packages/ui/src/implementation/dashboard/activity.tsx
+@@ -861,7 +861,7 @@ function Summary<E>({
+         : "1 tool call with this reference"
+       : `${total} in the ${rangeLabel(range).toLowerCase()}`;
+   const facets = facetsFor(search, source.filters, source.MemberMark, page.items);
+-  const ignored = reference && activeFilters(search).length > 0;
++  const ignored = reference && activeFilters(search).some((name) => name !== "kind");
+   return (
+     <div
+       className="mb-3 flex min-h-6 flex-wrap items-center gap-1.5 text-xs text-muted-foreground"

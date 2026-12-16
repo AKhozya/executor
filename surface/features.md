@@ -19,7 +19,7 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 ## Counts
 
 - features: 74
-- behaviors: 385
+- behaviors: 386
 - features on `local-web`: 35
 - features on `cloud-web`: 55
 - features on `self-host-web`: 49
@@ -479,6 +479,9 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 - behavior `api-list` works: With a token, the organization's tool calls are listed the same way the Activity page lists them.
 - behavior `api-list` proof: A call made over MCP appears in the list.
 - behavior `api-list` only on: `cloud-api`, `self-host-api`
+- behavior `filter-kind` works: The Kind filter narrows the list to Reads only or Can make changes, alone or with the other filters, and the page address keeps the choice.
+- behavior `filter-kind` proof: Under Can make changes only calls marked write are listed; under Reads only none of them is.
+- behavior `filter-kind` only on: `local-web`, `cloud-web`, `self-host-web`
 
 ## approvals.agent-approvals
 

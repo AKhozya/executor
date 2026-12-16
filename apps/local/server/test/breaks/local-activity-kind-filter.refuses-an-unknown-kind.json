@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the query also accepts the saved value mutation as a kind, the request is answered instead of refused with RequestInvalid."
+}

@@ -1,3 +1,4 @@
+import type { ToolCallKindFilter } from "@executor-js/sdk/tool-call-log";
 import type { Statement } from "effect/sql";
 
 export interface CallScope {
@@ -12,6 +13,7 @@ export interface CallFilters {
   readonly app?: string | undefined;
   readonly tool?: string | undefined;
   readonly status?: string | undefined;
+  readonly kind?: ToolCallKindFilter | undefined;
   readonly source?: string | undefined;
   readonly agent?: string | undefined;
   readonly connection?: string | undefined;
@@ -51,6 +53,17 @@ const equal = (
   value: string | undefined,
 ): ReadonlyArray<Statement.Fragment> => (value === undefined ? [] : [sql`${column} = ${value}`]);
 
+const ofKind = (sql: Statement.Constructor, kind: ToolCallKindFilter): Statement.Fragment => {
+  switch (kind) {
+    case "read":
+      return sql`c.kind = 'query'`;
+    case "write":
+      return sql`c.kind = 'mutation'`;
+    case "destructive":
+      return sql`(c.kind = 'mutation' and c.destructive)`;
+  }
+};
+
 const searching = (sql: Statement.Constructor, search: CallSearch): Statement.Fragment => {
   const pattern = search.ilikePattern;
   const appNamed =
@@ -83,6 +96,7 @@ export const callMatching = (
           ...equal(sql, sql`c.app_id`, match.filters.app),
           ...equal(sql, sql`c.tool`, match.filters.tool),
           ...equal(sql, callStatus(sql, options.now), match.filters.status),
+          ...(match.filters.kind === undefined ? [] : [ofKind(sql, match.filters.kind)]),
           ...equal(sql, sql`c.source`, match.filters.source),
           ...equal(sql, sql`c.source_id`, match.filters.agent),
           ...equal(sql, sql`c.connection_id`, match.filters.connection),

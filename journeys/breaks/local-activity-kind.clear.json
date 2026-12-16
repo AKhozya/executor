@@ -1,0 +1,4 @@
+{
+  "fails": "cleared",
+  "why": "Clear filters leaves the kind set to Read, so the Kind chip stays and the add call is still hidden."
+}

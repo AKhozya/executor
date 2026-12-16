@@ -1,0 +1,4 @@
+{
+  "fails": "write",
+  "why": "Write lists only the writes that succeeded, so the failed publish call is missing from the list and the total."
+}

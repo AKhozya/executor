@@ -1,0 +1,13 @@
+diff --git a/packages/ui/src/contracts/tool-calls.ts b/packages/ui/src/contracts/tool-calls.ts
+index 0751057..22bd103 100644
+--- a/packages/ui/src/contracts/tool-calls.ts
++++ b/packages/ui/src/contracts/tool-calls.ts
+@@ -65,7 +65,7 @@ export const noFilters: Pick<ToolCallSearch, FilterName> = {
+   member: undefined,
+   app: undefined,
+   status: undefined,
+-  kind: undefined,
++  kind: "read",
+   agent: undefined,
+   connection: undefined,
+   session: undefined,

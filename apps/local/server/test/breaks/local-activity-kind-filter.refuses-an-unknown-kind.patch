@@ -1,0 +1,13 @@
+diff --git a/packages/sdk/src/contracts/tool-call-log.ts b/packages/sdk/src/contracts/tool-call-log.ts
+index aaa1b72..9152c53 100644
+--- a/packages/sdk/src/contracts/tool-call-log.ts
++++ b/packages/sdk/src/contracts/tool-call-log.ts
+@@ -36,7 +36,7 @@ export type ToolCallStatus = typeof ToolCallStatus.Type;
+ export const ToolCallRange = Schema.Literals(["24h", "7d", "30d"]);
+ export type ToolCallRange = typeof ToolCallRange.Type;
+ /** `write` includes every `destructive` call; a call with no recorded kind matches none of them. */
+-export const ToolCallKindFilter = Schema.Literals(["read", "write", "destructive"]);
++export const ToolCallKindFilter = Schema.Literals(["read", "write", "destructive", "mutation"]);
+ export type ToolCallKindFilter = typeof ToolCallKindFilter.Type;
+ export const toolCallRetentionDays = 30;
+ export const toolCallCountLimit = 10_000;

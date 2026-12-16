@@ -13,7 +13,7 @@ import { migrateOrganizationRemovals } from "./organization-removal-schema.ts";
 import { migrateApiKeyMemberships } from "./api-key-membership-schema.ts";
 import { queueExecutorAppUpgrades } from "./executor-app-upgrades.ts";
 import { migrateAppAccountLinks } from "./app-account-schema.ts";
-import { migrateToolCallLog } from "./tool-call-log-migration.ts";
+import { addToolCallDestructive, migrateToolCallLog } from "./tool-call-log-migration.ts";
 import { migratePersonalAccounts } from "./personal-account-schema.ts";
 import {
   buildOAuthTokenIndexesConcurrently,
@@ -124,6 +124,7 @@ const hostedProductMigrations = migrateProductSteps("private_hosted_migrations",
       drop column if exists audience, drop column if exists revision`;
     yield* sql`alter table hosted_connection_access drop column if exists destination`;
   }),
+  "17_tool_call_destructive": addToolCallDestructive,
 });
 
 const migrationLock = 641028113;

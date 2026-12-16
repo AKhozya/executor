@@ -1,0 +1,13 @@
+diff --git a/packages/sdk/src/implementation/tools.ts b/packages/sdk/src/implementation/tools.ts
+index a50bc86..3210ad8 100644
+--- a/packages/sdk/src/implementation/tools.ts
++++ b/packages/sdk/src/implementation/tools.ts
+@@ -932,7 +932,7 @@ export const makeTools = (
+         Effect.map((tool): ToolEffect | undefined =>
+           tool.readOnly === true
+             ? { kind: "query", destructive: false }
+-            : { kind: "mutation", destructive: tool.annotations?.destructiveHint === true },
++            : { kind: "mutation", destructive: tool.annotations?.destructiveHint !== undefined },
+         ),
+         Effect.catchTag("ToolNotFound", () => Effect.succeed(undefined)),
+         Effect.withSpan("sdk.tools.kind"),

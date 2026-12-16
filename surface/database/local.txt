@@ -897,6 +897,7 @@ executor public.local_tool_calls  column approval_id: text
 executor public.local_tool_calls  column connection_id: text
 executor public.local_tool_calls  column connection_name: text
 executor public.local_tool_calls  column decided_at: timestamp with time zone
+executor public.local_tool_calls  column destructive: boolean
 executor public.local_tool_calls  column duration_ms: integer
 executor public.local_tool_calls  column error_type: text
 executor public.local_tool_calls  column id: text not null

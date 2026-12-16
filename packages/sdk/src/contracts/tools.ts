@@ -144,12 +144,13 @@ export const InvocationSelection = Context.Reference<
 /**
  * Host-only: told the kind `tools.call` dispatches the call with, once it is known: the caller's,
  * or for a call that named none, the one the app's catalog gives the tool. A call that fails
- * before then reports none. Never supplied by authored code.
+ * before then reports none. `destructive` says whether the app's catalog lists the tool as one that
+ * makes changes and sets `destructiveHint` to true; it is undefined while the catalog has not been
+ * read, so a call that named its kind can report twice. Never supplied by authored code.
  */
-export const ToolCallKindObserved = Context.Reference<((kind: ToolKind) => void) | undefined>(
-  "executor/ToolCallKindObserved",
-  { defaultValue: () => undefined },
-);
+export const ToolCallKindObserved = Context.Reference<
+  ((kind: ToolKind, destructive?: boolean) => void) | undefined
+>("executor/ToolCallKindObserved", { defaultValue: () => undefined });
 /**
  * Host-only: when true, an approval-required invocation resolves and records the tool's catalog
  * kind even if the caller omitted `kind` on a fast path that skipped listing tools.

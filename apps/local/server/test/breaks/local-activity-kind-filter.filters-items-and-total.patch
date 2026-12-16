@@ -1,0 +1,13 @@
+diff --git a/apps/local/server/src/implementation/tool-call-log.ts b/apps/local/server/src/implementation/tool-call-log.ts
+index 65ddf86..13eee51 100644
+--- a/apps/local/server/src/implementation/tool-call-log.ts
++++ b/apps/local/server/src/implementation/tool-call-log.ts
+@@ -382,7 +382,7 @@ export const localToolCallReads = (
+                 ),
+               );
+         const counted = yield* sql`select count(*)::int as count from (
+-            select 1 from local_tool_calls c where ${matching} limit ${toolCallCountLimit + 1}) t`;
++            select 1 from local_tool_calls c where ${scope} limit ${toolCallCountLimit + 1}) t`;
+         const { count } = yield* Schema.decodeUnknownEffect(
+           Schema.Struct({ count: Schema.Number }),
+         )(counted[0]);

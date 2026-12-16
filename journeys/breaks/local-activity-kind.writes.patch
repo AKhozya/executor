@@ -1,0 +1,13 @@
+diff --git a/apps/local/server/src/implementation/tool-call-log.ts b/apps/local/server/src/implementation/tool-call-log.ts
+index 65ddf86..1317317 100644
+--- a/apps/local/server/src/implementation/tool-call-log.ts
++++ b/apps/local/server/src/implementation/tool-call-log.ts
+@@ -302,7 +302,7 @@ export const localToolCallReads = (
+ ) => {
+   const kinds: Record<ToolCallKindFilter, Statement.Fragment> = {
+     read: sql`c.kind = 'query'`,
+-    write: sql`c.kind = 'mutation'`,
++    write: sql`(c.kind = 'mutation' and c.status = 'succeeded')`,
+     destructive: sql`(c.kind = 'mutation' and c.destructive)`,
+   };
+   const list = (query: ToolCallQuery) =>

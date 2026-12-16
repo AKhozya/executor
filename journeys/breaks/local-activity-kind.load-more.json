@@ -1,0 +1,4 @@
+{
+  "fails": "all-writes",
+  "why": "Load more tool calls ignores the chosen kind, so older reads appear among the writes."
+}

@@ -35,6 +35,9 @@ export const ToolCallStatus = Schema.Literals([
 export type ToolCallStatus = typeof ToolCallStatus.Type;
 export const ToolCallRange = Schema.Literals(["24h", "7d", "30d"]);
 export type ToolCallRange = typeof ToolCallRange.Type;
+/** `write` includes every `destructive` call; a call with no recorded kind matches none of them. */
+export const ToolCallKindFilter = Schema.Literals(["read", "write", "destructive"]);
+export type ToolCallKindFilter = typeof ToolCallKindFilter.Type;
 export const toolCallRetentionDays = 30;
 export const toolCallCountLimit = 10_000;
 export const toolCallFilterChoices = 200;
@@ -47,6 +50,7 @@ export const ToolCallQuery = Schema.Struct({
   app: Schema.optional(AppId),
   tool: Schema.optional(ToolName),
   status: Schema.optional(ToolCallStatus),
+  kind: Schema.optional(ToolCallKindFilter),
   source: Schema.optional(ToolCallSource),
   agent: Schema.optional(Text),
   connection: Schema.optional(Text),

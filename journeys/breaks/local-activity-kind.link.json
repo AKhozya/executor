@@ -1,0 +1,4 @@
+{
+  "fails": "destructive",
+  "why": "Destructive lists every write, so opening the link also shows the add call, whose tool does not declare the hint."
+}

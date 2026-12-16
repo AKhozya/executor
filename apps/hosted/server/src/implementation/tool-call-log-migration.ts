@@ -65,3 +65,8 @@ export const migrateToolCallLog = Effect.gen(function* () {
     check (shared = (owner_id is null))
   )`;
 });
+
+export const addToolCallDestructive = Effect.gen(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  yield* sql`alter table hosted_tool_calls add column if not exists destructive boolean`;
+});

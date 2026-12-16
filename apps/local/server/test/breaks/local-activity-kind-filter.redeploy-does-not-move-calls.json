@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If Destructive matches a call by what any call to the same tool recorded, a version that adds the hint moves the tool's earlier calls into Destructive."
+}

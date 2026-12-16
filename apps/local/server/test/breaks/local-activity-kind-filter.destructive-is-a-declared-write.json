@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If any destructiveHint counts whatever its value, a write that sets the hint to false is listed under Destructive."
+}

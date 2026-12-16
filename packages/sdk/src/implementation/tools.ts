@@ -772,6 +772,8 @@ const summarizeTool = ({
   ...summary
 }: Tool): ToolSummary => summary;
 
+type ToolEffect = { readonly kind: ToolKind; readonly destructive: boolean };
+
 export const makeTools = (
   storage: ExecutorDatabase,
   oauth: Pick<ReturnType<typeof makeOAuth>, "resolveSelected" | "renewRejected" | "usableAll">,
@@ -913,6 +915,28 @@ export const makeTools = (
       ),
       Effect.flatMap(found(state, name)),
     );
+  const effectOf = (state: InvocationSnapshot, context: InvocationContext, name: ToolName) =>
+    listings
+      .read(state, callListingOf(state), {
+        refreshStale: false,
+        followChanges: false,
+        resolved: context,
+        authorized: true,
+      })
+      .pipe(
+        Effect.map((listing) => listing.items.find((tool) => tool.name === name)),
+        Effect.catchTag("ToolListingTimedOut", () => Effect.succeed(undefined)),
+        Effect.flatMap((listed) =>
+          listed === undefined ? catalogKind(state, context, name) : Effect.succeed(listed),
+        ),
+        Effect.map((tool): ToolEffect | undefined =>
+          tool.readOnly === true
+            ? { kind: "query", destructive: false }
+            : { kind: "mutation", destructive: tool.annotations?.destructiveHint === true },
+        ),
+        Effect.catchTag("ToolNotFound", () => Effect.succeed(undefined)),
+        Effect.withSpan("sdk.tools.kind"),
+      );
   const kindOf = (
     state: InvocationSnapshot,
     context: InvocationContext,
@@ -920,25 +944,7 @@ export const makeTools = (
     kind: ToolKind | undefined,
   ) =>
     kind === undefined
-      ? listings
-          .read(state, callListingOf(state), {
-            refreshStale: false,
-            followChanges: false,
-            resolved: context,
-            authorized: true,
-          })
-          .pipe(
-            Effect.map((listing) => listing.items.find((tool) => tool.name === name)),
-            Effect.catchTag("ToolListingTimedOut", () => Effect.succeed(undefined)),
-            Effect.flatMap((listed) =>
-              listed === undefined ? catalogKind(state, context, name) : Effect.succeed(listed),
-            ),
-            Effect.map((tool): ToolKind | undefined =>
-              tool.readOnly === true ? "query" : "mutation",
-            ),
-            Effect.catchTag("ToolNotFound", () => Effect.succeed(undefined)),
-            Effect.withSpan("sdk.tools.kind"),
-          )
+      ? effectOf(state, context, name).pipe(Effect.map((effect) => effect?.kind))
       : Effect.succeed(kind);
   const invocationReads = (
     selection: {
@@ -1503,18 +1509,23 @@ export const makeTools = (
         const database = ownsDatabase(state.version.requirements);
         return yield* Effect.gen(function* () {
           const observeKind = yield* ToolCallKindObserved;
-          const kind = database ? yield* kindOf(state, context, parsed.tool, named) : named;
+          const listed =
+            database && named === undefined
+              ? yield* effectOf(state, context, parsed.tool)
+              : undefined;
+          const kind = named ?? listed?.kind;
           if (kind !== undefined) {
-            observeKind?.(kind);
+            observeKind?.(kind, listed?.destructive);
           }
+          const unread = named === undefined ? !database : named === "mutation";
           const kindFiber =
-            !database && named === undefined && observeKind !== undefined
+            unread && observeKind !== undefined
               ? yield* Effect.forkChild(
-                  kindOf(state, context, parsed.tool, undefined).pipe(
-                    Effect.tap((foundKind) =>
-                      foundKind === undefined
+                  effectOf(state, context, parsed.tool).pipe(
+                    Effect.tap((found) =>
+                      found === undefined
                         ? Effect.void
-                        : Effect.sync(() => observeKind(foundKind)),
+                        : Effect.sync(() => observeKind(kind ?? found.kind, found.destructive)),
                     ),
                     Effect.ignore,
                   ),
@@ -1596,7 +1607,9 @@ export const makeTools = (
             named === undefined &&
             (yield* RecordApprovalKind)
           ) {
-            named = kind ?? (yield* kindOf(state, context, parsed.tool, undefined));
+            const found = listed ?? (yield* effectOf(state, context, parsed.tool));
+            named = found?.kind;
+            if (found !== undefined) observeKind?.(found.kind, found.destructive);
           }
           if (Result.isSuccess(result)) {
             if (toolError)

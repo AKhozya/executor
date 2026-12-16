@@ -28,6 +28,7 @@ import {
   type ToolCallCaller,
   type ToolCallEnding,
   type ToolCallFilters,
+  type ToolCallKindFilter,
   type ToolCallLogStore,
   type ToolCallPage,
   type ToolCallQuery,
@@ -86,6 +87,11 @@ export const migrateToolCallLog = Effect.gen(function* () {
   )`;
 });
 
+export const addToolCallDestructive = Effect.gen(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  yield* sql`alter table local_tool_calls add column destructive boolean`;
+});
+
 export interface LoggedAgent {
   readonly name: string | null;
   readonly connection: { readonly id: string; readonly name: string } | undefined;
@@ -111,7 +117,8 @@ const insertCall = (sql: SqlClient.SqlClient, agents: AgentLookup, row: ToolCall
       ), inserted as (
         insert into local_tool_calls (id, source, source_id, source_name, connection_id,
           connection_name, run_id, app_id, app_name, version_id, tool, kind, status, error_type,
-          status_code, approval_id, approval_expires_at, started_at, duration_ms, trace_id)
+          status_code, approval_id, approval_expires_at, started_at, duration_ms, trace_id,
+          destructive)
         select ${row.id}, ${row.caller.source}, ${row.caller.sourceId ?? null}::text,
           ${agent?.name?.slice(0, nameLength) ?? null}::text,
           ${agent?.connection?.id ?? null}::text,
@@ -123,7 +130,7 @@ const insertCall = (sql: SqlClient.SqlClient, agents: AgentLookup, row: ToolCall
           ${row.ending.statusCode ?? null}::integer, ${row.approval?.id ?? null}::text,
           ${row.approval === undefined ? null : timestamp(row.approval.expiresAt)}::timestamptz,
           ${timestamp(row.startedAt)}::timestamptz, ${row.durationMs}::integer,
-          ${row.traceId ?? null}::text
+          ${row.traceId ?? null}::text, ${row.details.destructive ?? null}::boolean
         from app
         returning id
       ), accounts as (
@@ -293,6 +300,11 @@ export const localToolCallReads = (
   executor: Executor,
   icons: AgentIcons,
 ) => {
+  const kinds: Record<ToolCallKindFilter, Statement.Fragment> = {
+    read: sql`c.kind = 'query'`,
+    write: sql`c.kind = 'mutation'`,
+    destructive: sql`(c.kind = 'mutation' and c.destructive)`,
+  };
   const list = (query: ToolCallQuery) =>
     Effect.gen(function* () {
       const now = yield* Clock.currentTimeMillis;
@@ -323,6 +335,7 @@ export const localToolCallReads = (
             and (${query.connection ?? null}::text is null
               or c.connection_id = ${query.connection ?? null})
             and (${query.run ?? null}::text is null or c.run_id = ${query.run ?? null})
+            and ${query.kind === undefined ? sql`true` : kinds[query.kind]}
             and (${pattern}::text is null
               or c.tool ilike ${pattern} or c.app_name ilike ${pattern}
               or c.source_name ilike ${pattern}

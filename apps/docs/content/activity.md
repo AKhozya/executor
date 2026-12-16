@@ -1,6 +1,6 @@
 ---
 title: Activity and tool call log
-description: "Inspect tool calls on the Activity page, filter by member, app, status, agent, or connection, and look up failed calls by reference."
+description: "Inspect tool calls on the Activity page, filter by member, app, status, kind, agent, or connection, and look up failed calls by reference."
 ---
 
 The **Activity** page (`/activity` on **Local**; `/org/<slug>/activity` on **Self-host** and **Cloud**) records tool calls made through Executor over the last 30 days, showing which tool ran, who or what called it, which account it used, whether it succeeded, and how long it took. Open **Activity** in the sidebar to filter calls or paste a `call_...` reference into the search box (`Search or paste a reference`).
@@ -12,7 +12,7 @@ Available on **Local**, **Self-host**, and **Cloud**. On Local, Activity lists t
 - **Owners and admins** see every logged tool call across the organization and can filter by **Member**.
 - **Members** see only their own tool calls, do not see the **Member** filter, and see `An app you can no longer use` in place of the app name (the tool name still appears on visible rows) for any app they no longer have access to.
 - **Personal account privacy:** Even owners and admins do not see another member's personal account labels in Activity. Other members' personal accounts appear only as `Personal account`; only your own personal accounts show their saved labels.
-- **Metadata only:** Activity stores call metadata (tool, app, version, caller, source, connection, status, error type, HTTP status code, approval decision, timing, and call reference). It omits tool input arguments, tool outputs, and credentials. Pending tool approvals are kept in a separate store.
+- **Metadata only:** Activity stores call metadata (tool, the tool's kind and destructive hint, app, version, caller, source, connection, status, error type, HTTP status code, approval decision, timing, and call reference). It omits tool input arguments, tool outputs, and credentials. Pending tool approvals are kept in a separate store.
 
 **You'll know it worked when:** The summary line above the table updates with the matching count (for example `12 tool calls in the last 7 days` or `1 tool call with this reference`), and clicking a row expands its full detail panel with **Reference**, **Started**, **Duration**, and any **Approval** or **Failure** details.
 
@@ -24,6 +24,7 @@ Available on **Local**, **Self-host**, and **Cloud**. On Local, Activity lists t
    - **Member** (owners and admins only; default **All members**)
    - **App** (**All apps**)
    - **Status** (**All statuses**: **Succeeded**, **Failed**, **Needs approval**, **Denied**, **Expired**)
+   - **Kind** (**All kinds**: **Read**, **Write**, **Destructive**; see [Filter by kind](#filter-by-kind))
    - **Agent** (**All agents and keys** — MCP clients, API keys, and other callers)
    - **Connection** (**All connections** — scoped MCP connections)
    - **Time range** (**Last 24 hours**, **Last 7 days**, or **Last 30 days**)
@@ -31,6 +32,16 @@ Available on **Local**, **Self-host**, and **Cloud**. On Local, Activity lists t
 5. Click **Load more tool calls** at the bottom of the list to load older pages (50 calls per page).
 
 Each row shows five columns — **Tool** (with a `write` badge on mutations), **Called by** (the member and source: **Agent**, **API key**, **Dashboard**, **Schedule**, **Webhook**, or **Workflow**), **Account**, **Status**, and **Time** (start timestamp and duration). App-initiated calls such as schedules, webhooks, and workflows show `The <app> app, on its own`.
+
+### Filter by kind
+
+**Kind** narrows the list by what the called tool declares it can do:
+
+- **Read** lists calls to read-only tools.
+- **Write** lists calls to tools that can make changes, the rows with the `write` badge. It includes destructive calls and calls of every status, so a failed, denied, expired, or waiting call is listed too. Add **Status → Succeeded** to see only the calls that completed.
+- **Destructive** lists calls to tools that are not read-only and set `destructiveHint` to `true`. Each call keeps the hint its tool had when it was called, so changing the tool later does not move earlier calls.
+
+Calls logged before this filter was added, or whose hint could not be read, appear under **Write** only, even if the tool is destructive. Calls with no recorded kind, such as a call to a tool the app does not have, appear only under **All kinds**.
 
 ## Inspect a call and pivot to related calls
 
@@ -67,13 +78,17 @@ You can query the same log through the organization HTTP API using a [personal a
 curl "$EXECUTOR_API_ORIGIN/api/organizations/$ORG_ID/tool-calls?range=24h&status=failed" \
   --header "Authorization: Bearer $EXECUTOR_API_KEY"
 
+# List calls to tools that can make changes (kind also accepts read and destructive)
+curl "$EXECUTOR_API_ORIGIN/api/organizations/$ORG_ID/tool-calls?kind=write" \
+  --header "Authorization: Bearer $EXECUTOR_API_KEY"
+
 # Look up one exact call reference across the past 30 days
 # Replace CALL_REF with a call_... reference from a failed call or the list above
 curl "$EXECUTOR_API_ORIGIN/api/organizations/$ORG_ID/tool-calls?search=$CALL_REF" \
   --header "Authorization: Bearer $EXECUTOR_API_KEY"
 ```
 
-The endpoint enforces the same role visibility and 30-day window as the dashboard. For the second command, confirm the response returns the matching call entry.
+The endpoint enforces the same role visibility and 30-day window as the dashboard. For the last command, confirm the response returns the matching call entry.
 
 ## Limits
 

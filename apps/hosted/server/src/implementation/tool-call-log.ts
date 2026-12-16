@@ -314,6 +314,7 @@ const encodeCall = (call: QueuedToolCall) => {
     version_id: row.details.version ?? null,
     tool: safeToolName(row),
     kind: row.details.kind ?? null,
+    destructive: row.details.destructive ?? null,
     status: row.ending.status,
     error_type: row.ending.errorType ?? null,
     status_code: row.ending.statusCode ?? null,
@@ -350,12 +351,13 @@ const insertCalls = (calls: ReadonlyArray<QueuedToolCall>) =>
           owner text, user_id text, source text, source_id text, grant_id text, session_id text,
           run_id text, app_id text, version_id text, tool text, kind text, status text,
           error_type text, status_code integer, approval_id text, approval_expires_at timestamptz,
-          started_at timestamptz, duration_ms integer, trace_id text, accounts jsonb)
+          started_at timestamptz, duration_ms integer, trace_id text, accounts jsonb,
+          destructive boolean)
       ), inserted as (
         insert into hosted_tool_calls (id, organization_id, user_id, user_name, source, source_id,
           source_name, connection_id, connection_name, session_id, run_id, app_id, app_name,
           version_id, tool, kind, status, error_type, status_code, approval_id,
-          approval_expires_at, started_at, duration_ms, trace_id)
+          approval_expires_at, started_at, duration_ms, trace_id, destructive)
         select r.id, r.organization_id, r.user_id,
           (select left(u.name, ${nameLength}) from "user" u where u.id = r.user_id),
           r.source, r.source_id,
@@ -371,7 +373,7 @@ const insertCalls = (calls: ReadonlyArray<QueuedToolCall>) =>
             where g.id = r.grant_id),
           r.session_id, r.run_id, app.id, left(app.name, ${nameLength}), r.version_id, r.tool,
           r.kind, r.status, r.error_type, r.status_code, r.approval_id, r.approval_expires_at,
-          r.started_at, r.duration_ms, r.trace_id
+          r.started_at, r.duration_ms, r.trace_id, r.destructive
         from input r
         join executor_apps app on app.id = r.app_id and app.owner = r.owner
         returning id, organization_id

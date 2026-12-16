@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind is ignored once a cursor is given, the second page of writes also holds reads."
+}

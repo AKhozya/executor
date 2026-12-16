@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If Read lists every call that is not recorded as a mutation, a call with no recorded kind appears among the reads."
+}

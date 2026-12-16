@@ -24,6 +24,7 @@ export const mintToolCallId = Effect.sync(() => {
 export interface ToolCallDetails {
   version?: VersionId | undefined;
   kind?: ToolKind | undefined;
+  destructive?: boolean | undefined;
   accounts?: AppAccounts | undefined;
 }
 const LoggedCallDetails = Context.Reference<ToolCallDetails | undefined>(
@@ -159,8 +160,9 @@ export const loggedToolCall = <E, R, S>(
     let reference: ToolCallId | undefined;
     const exit = yield* work.pipe(
       Effect.provideService(LoggedCallDetails, details),
-      Effect.provideService(ToolCallKindObserved, (kind) => {
+      Effect.provideService(ToolCallKindObserved, (kind, destructive) => {
         details.kind = kind;
+        details.destructive = destructive;
       }),
       Effect.onExit((exit) =>
         Effect.gen(function* () {

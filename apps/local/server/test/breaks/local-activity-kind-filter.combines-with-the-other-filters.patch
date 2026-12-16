@@ -1,0 +1,13 @@
+diff --git a/apps/local/server/src/implementation/tool-call-log.ts b/apps/local/server/src/implementation/tool-call-log.ts
+index 65ddf86..39db445 100644
+--- a/apps/local/server/src/implementation/tool-call-log.ts
++++ b/apps/local/server/src/implementation/tool-call-log.ts
+@@ -335,7 +335,7 @@ export const localToolCallReads = (
+             and (${query.connection ?? null}::text is null
+               or c.connection_id = ${query.connection ?? null})
+             and (${query.run ?? null}::text is null or c.run_id = ${query.run ?? null})
+-            and ${query.kind === undefined ? sql`true` : kinds[query.kind]}
++            and ${query.kind === undefined || query.status !== undefined ? sql`true` : kinds[query.kind]}
+             and (${pattern}::text is null
+               or c.tool ilike ${pattern} or c.app_name ilike ${pattern}
+               or c.source_name ilike ${pattern}

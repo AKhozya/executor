@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind is ignored when a status is also chosen, reads that succeeded are listed with the writes that succeeded."
+}

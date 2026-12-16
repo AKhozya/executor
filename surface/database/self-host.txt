@@ -772,6 +772,7 @@ hosted public.hosted_tool_calls  column connection_name: text
 hosted public.hosted_tool_calls  column decided_at: timestamp with time zone
 hosted public.hosted_tool_calls  column decided_by: text
 hosted public.hosted_tool_calls  column decided_by_name: text
+hosted public.hosted_tool_calls  column destructive: boolean
 hosted public.hosted_tool_calls  column duration_ms: integer
 hosted public.hosted_tool_calls  column error_type: text
 hosted public.hosted_tool_calls  column id: text not null

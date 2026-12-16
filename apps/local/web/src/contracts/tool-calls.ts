@@ -24,6 +24,7 @@ const toolCallPages = Atom.family((key: ToolCallPageKey) => {
     connection: key.connection,
     session: key.session,
     run: key.run,
+    kind: key.kind,
     search: key.search,
     cursor: key.cursor,
     limit: key.limit,

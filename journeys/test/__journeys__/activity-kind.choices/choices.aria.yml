@@ -1,0 +1,13 @@
+- main:
+  - status
+- menu "Filter":
+  - group "Filters":
+    - menuitem "App All apps"
+    - menuitem "Status All statuses"
+    - menuitem "Kind All kinds" [expanded]
+    - menuitem "Time range Last 7 days"
+- menu "Kind All kinds":
+  - group "Kind":
+    - menuitemradio "All kinds" [checked]
+    - menuitemradio "Reads only"
+    - menuitemradio "Can make changes"

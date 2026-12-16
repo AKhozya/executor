@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind parameter accepts any text, an unrecognized kind answers 200 instead of being refused."
+}

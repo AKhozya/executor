@@ -1,0 +1,4 @@
+{
+  "fails": "reads",
+  "why": "Reads only also lists the call with no recorded kind."
+}

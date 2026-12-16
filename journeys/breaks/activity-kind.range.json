@@ -1,0 +1,4 @@
+{
+  "fails": "day",
+  "why": "Choosing the last 24 hours drops the kind filter, so today's read is listed beside the change."
+}

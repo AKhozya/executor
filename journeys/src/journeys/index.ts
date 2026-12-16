@@ -60,6 +60,7 @@ import * as upgrade from "./upgrade.ts";
 import * as webSignIn from "./web-sign-in.ts";
 import * as workflows from "./workflows.ts";
 import { seamJourneys } from "./seams.ts";
+import * as activityKind from "./activity-kind.ts";
 
 export const journeys: ReadonlyArray<Journey> = [
   openDashboard.connect,
@@ -239,6 +240,12 @@ export const journeys: ReadonlyArray<Journey> = [
   ...seamJourneys,
   ...apiJourneys,
   ...hostedPeopleJourneys,
+  activityKind.choices,
+  activityKind.changes,
+  activityKind.reads,
+  activityKind.reference,
+  activityKind.older,
+  activityKind.range,
 ];
 
 export { blocked } from "./blocked.ts";

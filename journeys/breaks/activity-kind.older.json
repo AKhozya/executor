@@ -1,0 +1,4 @@
+{
+  "fails": "all",
+  "why": "Load more drops the kind filter, so an older read is added below the changes."
+}

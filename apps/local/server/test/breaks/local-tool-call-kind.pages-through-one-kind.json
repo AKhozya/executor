@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If the kind is dropped once a cursor is given, the second page lists reads and counts every call."
+}

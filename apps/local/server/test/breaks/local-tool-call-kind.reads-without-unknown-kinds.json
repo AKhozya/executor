@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If calls with no recorded kind match any kind, the call to a tool the app does not have is listed as a read."
+}

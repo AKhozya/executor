@@ -46,9 +46,9 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.manage-account/disconnect-unused` (works): journey `manage-account.disconnect-unused`
 - `accounts.manage-account/rename` (works): journey `manage-account.rename`
 - `activity.tool-calls/empty` (works): journey `local-activity.empty`
-- `activity.tool-calls/filter-local` (works): journey `local-activity.filter`
+- `activity.tool-calls/filter-local` (works): journey `activity-kind.changes`, `activity-kind.choices`, `activity-kind.older`, `activity-kind.range`, `activity-kind.reads`, `activity-kind.reference`, `local-activity.filter`
 - `activity.tool-calls/list` (works): journey `local-activity.empty`
-- `activity.tool-calls/load-more` (works): journey `local-activity.load-more`
+- `activity.tool-calls/load-more` (works): journey `activity-kind.older`, `local-activity.load-more`
 - `activity.tool-calls/statuses` (works): journey `local-activity.statuses`
 - `approvals.agent-approvals/approve-in-browser` (works): journey `agent-approvals.browser-approve`
 - `approvals.agent-approvals/cannot-open` (refuses): journey `agent-approvals.cannot-open`

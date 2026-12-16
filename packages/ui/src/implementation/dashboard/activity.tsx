@@ -27,12 +27,15 @@ import {
   FlowIcon,
   HourglassOffIcon,
   Key01Icon,
+  PencilEdit01Icon,
   RobotIcon,
+  ToolsIcon,
   UnavailableIcon,
   UserIcon,
+  ViewIcon,
   WebhookIcon,
 } from "@hugeicons/core-free-icons";
-import type { App, Cursor } from "@executor-js/sdk";
+import type { App, Cursor, ToolKind } from "@executor-js/sdk";
 import type {
   ToolCall,
   ToolCallFilters,
@@ -294,6 +297,11 @@ const statusOrder: readonly ToolCallStatus[] = [
   "expired",
 ];
 
+const kinds: ReadonlyArray<readonly [ToolKind, string, Icon]> = [
+  ["query", "Reads only", ViewIcon],
+  ["mutation", "Can make changes", PencilEdit01Icon],
+];
+
 type Person = NonNullable<ToolCall["member"]>;
 const personName = (person: Person) => person.name ?? person.email ?? "Unknown member";
 
@@ -524,6 +532,19 @@ const facetsFor = (
     })),
     fallback: "Another status",
   });
+  facets.push({
+    name: "kind",
+    label: "Kind",
+    icon: ToolsIcon,
+    none: "All kinds",
+    value: search.kind,
+    choices: kinds.map(([value, label, icon]) => ({
+      value,
+      label,
+      mark: <HugeiconsIcon icon={icon} strokeWidth={2} aria-hidden />,
+    })),
+    fallback: "Another kind",
+  });
   if (every || agents.length > 0 || search.agent !== undefined)
     facets.push({
       name: "agent",
@@ -657,6 +678,8 @@ function FilterMenuContent<E>({
       onChange({ range: next === defaultToolCallRange ? undefined : next });
     } else if (facet.name === "status") {
       onChange({ status: statusOrder.find((status) => status === value) });
+    } else if (facet.name === "kind") {
+      onChange({ kind: kinds.find(([kind]) => kind === value)?.[0] });
     } else if (facet.name === "app") {
       onChange({ app: source.filters?.apps.find((app) => app.id === value)?.id });
     } else onChange({ [facet.name]: value === all ? undefined : value });
@@ -773,7 +796,7 @@ function Choices({
           <span className="min-w-0 truncate">{choice.label}</span>
         </DropdownMenuRadioItem>
       ))}
-      {loading && facet.name !== "status" && facet.name !== "range" && (
+      {loading && facet.name !== "status" && facet.name !== "kind" && facet.name !== "range" && (
         <div role="status" className="px-2 py-1.5 text-xs text-muted-foreground">
           Loading choices…
         </div>

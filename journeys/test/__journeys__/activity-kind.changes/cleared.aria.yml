@@ -1,0 +1,52 @@
+- link "Skip to content":
+  - /url: "#main"
+- complementary:
+  - link "Executor home":
+    - /url: /apps
+    - text: executor
+  - navigation "Main navigation":
+    - link "Apps 3":
+      - /url: /apps
+    - link "Connections":
+      - /url: /connections
+    - link "Accounts 1":
+      - /url: /accounts
+    - link "Approvals":
+      - /url: /approvals
+    - link "Activity":
+      - /url: /activity
+  - link "Docs":
+    - /url: https://executor.sh/docs/
+  - link "Feedback":
+    - /url: https://github.com/UsefulSoftwareCo/executor/issues
+  - link "Star on GitHub":
+    - /url: https://github.com/UsefulSoftwareCo/executor
+  - text: Development
+- main:
+  - heading "Activity" [level=1]
+  - paragraph: Which tools were called, by whom, and how each call ended. Calls are kept for 30 days.
+  - textbox "Search or paste a reference"
+  - button "Filter"
+  - status: 4 tool calls in the last 7 days
+  - list "Tool calls":
+    - listitem:
+      - button "confirm write Tally Agent Agent None Denied <time> <duration>":
+        - text: confirm write Tally Agent Agent None Denied
+        - time: <time>
+        - text: <duration>
+    - listitem:
+      - button "fire write Kiln · The tool reported an error. Agent Agent None Failed <time> <duration>":
+        - text: fire write Kiln · The tool reported an error. Agent Agent None Failed
+        - time: <time>
+        - text: <duration>
+    - listitem:
+      - button "add write Tally Agent Agent None Succeeded <time> <duration>":
+        - text: add write Tally Agent Agent None Succeeded
+        - time: <time>
+        - text: <duration>
+    - listitem:
+      - button "count Tally Agent Agent None Succeeded <time> <duration>":
+        - text: count Tally Agent Agent None Succeeded
+        - time: <time>
+        - text: <duration>
+  - status

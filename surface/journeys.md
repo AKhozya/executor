@@ -46,7 +46,7 @@ Generated from `journeys/src/journeys` and the feature map by `bun run features`
 - `accounts.manage-account/disconnect-unused` (works): journey `manage-account.disconnect-unused`
 - `accounts.manage-account/rename` (works): journey `manage-account.rename`
 - `activity.tool-calls/empty` (works): journey `local-activity.empty`
-- `activity.tool-calls/filter-local` (works): journey `local-activity.filter`
+- `activity.tool-calls/filter-local` (works): journey `activity-kind-filter.changes`, `activity-kind-filter.shared-link`, `local-activity.filter`
 - `activity.tool-calls/list` (works): journey `local-activity.empty`
 - `activity.tool-calls/load-more` (works): journey `local-activity.load-more`
 - `activity.tool-calls/statuses` (works): journey `local-activity.statuses`

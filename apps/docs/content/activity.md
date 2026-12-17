@@ -1,6 +1,6 @@
 ---
 title: Activity and tool call log
-description: "Inspect tool calls on the Activity page, filter by member, app, status, agent, or connection, and look up failed calls by reference."
+description: "Inspect tool calls on the Activity page, filter by member, app, status, kind, agent, or connection, and look up failed calls by reference."
 ---
 
 The **Activity** page (`/activity` on **Local**; `/org/<slug>/activity` on **Self-host** and **Cloud**) records tool calls made through Executor over the last 30 days, showing which tool ran, who or what called it, which account it used, whether it succeeded, and how long it took. Open **Activity** in the sidebar to filter calls or paste a `call_...` reference into the search box (`Search or paste a reference`).
@@ -24,6 +24,7 @@ Available on **Local**, **Self-host**, and **Cloud**. On Local, Activity lists t
    - **Member** (owners and admins only; default **All members**)
    - **App** (**All apps**)
    - **Status** (**All statuses**: **Succeeded**, **Failed**, **Needs approval**, **Denied**, **Expired**)
+   - **Kind** (**All kinds**: **Reads only**, **Can make changes**). **Can make changes** covers calls of any outcome, including failed, denied, expired, and waiting calls. Calls with no recorded kind, such as a call to a tool the app does not have, appear only under **All kinds**.
    - **Agent** (**All agents and keys** — MCP clients, API keys, and other callers)
    - **Connection** (**All connections** — scoped MCP connections)
    - **Time range** (**Last 24 hours**, **Last 7 days**, or **Last 30 days**)

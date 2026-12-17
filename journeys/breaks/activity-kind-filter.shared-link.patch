@@ -1,0 +1,13 @@
+diff --git a/apps/local/web/src/contracts/tool-calls.ts b/apps/local/web/src/contracts/tool-calls.ts
+index 358c598..cae77dc 100644
+--- a/apps/local/web/src/contracts/tool-calls.ts
++++ b/apps/local/web/src/contracts/tool-calls.ts
+@@ -22,7 +22,7 @@ const toolCallPages = Atom.family((key: ToolCallPageKey) => {
+     status: key.status,
+     agent: key.agent,
+     connection: key.connection,
+-    kind: key.kind,
++    kind: undefined,
+     session: key.session,
+     run: key.run,
+     search: key.search,

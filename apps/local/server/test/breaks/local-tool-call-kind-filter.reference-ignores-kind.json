@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "The kind filter also applies to an exact call reference, so a call of another kind is not found."
+}

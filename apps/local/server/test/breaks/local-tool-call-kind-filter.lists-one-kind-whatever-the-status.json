@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local treats a call with no recorded kind as a change, so kind=mutation also lists the call to a tool the app does not have."
+}

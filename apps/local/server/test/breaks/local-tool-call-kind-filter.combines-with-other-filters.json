@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "A tool filter overrides the kind, so kind=mutation with a read-only tool lists that tool's reads."
+}

@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "The list accepts any text as a kind, so an unrecognized kind answers an empty list instead of a refusal."
+}

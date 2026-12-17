@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "Local drops the kind once a cursor is given, so the next page and its total include calls of every kind."
+}

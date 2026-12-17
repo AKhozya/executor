@@ -1,0 +1,4 @@
+{
+  "fails": "opened",
+  "why": "Local's page does not send the kind to the server, so the read stays listed under the Kind chip."
+}

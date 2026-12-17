@@ -1,0 +1,4 @@
+{
+  "fails": "can-make-changes",
+  "why": "Kind is not counted as a filter, so the Filter button does not say that one filter applies."
+}

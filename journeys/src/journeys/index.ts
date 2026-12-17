@@ -1,4 +1,5 @@
 import type { Blocked, Journey } from "../contracts/journey.ts";
+import * as activityKindFilter from "./activity-kind-filter.ts";
 import { apiJourneys } from "./api-index.ts";
 import * as agentApprovals from "./agent-approvals.ts";
 import * as appAccounts from "./app-accounts.ts";
@@ -239,6 +240,8 @@ export const journeys: ReadonlyArray<Journey> = [
   ...seamJourneys,
   ...apiJourneys,
   ...hostedPeopleJourneys,
+  activityKindFilter.changes,
+  activityKindFilter.sharedLink,
 ];
 
 export { blocked } from "./blocked.ts";
